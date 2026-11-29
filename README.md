@@ -5,7 +5,7 @@ A neo-cyberpunk stylesheet, and its documentation, served at **https://style.rog
 This repo is the master copy of `anti-gravity.css`. Every other copy is derived from it.
 
 ```html
-<link rel="stylesheet" href="https://style.rogues.nexus/v2/anti-gravity.css">
+<link rel="stylesheet" href="https://style.rogues.nexus/anti-gravity/v2/anti-gravity.css">
 ```
 
 ## Layout
@@ -16,10 +16,19 @@ This repo is the master copy of `anti-gravity.css`. Every other copy is derived 
   CNAME                 style.rogues.nexus
   LICENSE               MIT
   .nojekyll             Serve files as-is (no Jekyll processing)
-  v2/
-    anti-gravity.css    The stylesheet
-    index.html          Release notes for v2: new, changed, deprecated, migration
+  anti-gravity/         One folder per style; more styles can sit beside this one
+    v2/
+      anti-gravity.css  The stylesheet
+      index.html        Release notes for v2: new, changed, deprecated, migration
+  obsidian/             Anti-Gravity theme for Obsidian
+  v2/                   LEGACY: old address, kept while sites move over
+    anti-gravity.css    Shim that @imports anti-gravity/v2/anti-gravity.css
+    index.html          Redirects to anti-gravity/v2/
 ```
+
+## Legacy `/v2/` address
+
+Sites first linked to `https://style.rogues.nexus/v2/anti-gravity.css`. That file is now a one-line shim that `@import`s `anti-gravity/v2/anti-gravity.css`, so those sites keep working and keep getting fixes. Never edit the shim. Once every site links to `/anti-gravity/v2/`, delete the root `v2/` folder and its row in the Versions table.
 
 ## Setting up hosting (once)
 
@@ -36,8 +45,8 @@ GitHub Pages caches files for about 10 minutes, so sites pick up a new release w
 
 **Non-breaking** (fixes, new elements, new variables, new highlights):
 
-1. Edit `v2/anti-gravity.css` and bump the version in its header comment (`v2.3` > `v2.4`).
-2. Add a section to the top of `v2/index.html` with tagged entries (New, Changed, Deprecated).
+1. Edit `anti-gravity/v2/anti-gravity.css` and bump the version in its header comment (`v2.3` > `v2.4`).
+2. Add a section to the top of `anti-gravity/v2/index.html` with tagged entries (New, Changed, Deprecated).
 3. Update the version in the footer of both pages and in the Versions table in `index.html`.
 4. If the change adds an element, add a `.spec` block for it to `index.html`. Code snippets are generated from the live example automatically.
 5. Commit to a branch, open a pull request, check the result, then merge.
@@ -45,15 +54,15 @@ GitHub Pages caches files for about 10 minutes, so sites pick up a new release w
 
 **Breaking** (renamed or removed classes, changed markup, removed deprecated aliases):
 
-1. Copy `v2/` to `v3/` and make the changes there. Leave `v2/` alone apart from critical fixes.
-2. Write `v3/index.html` with the breaking changes and a migration table.
-3. Point `index.html` at `v3/anti-gravity.css`, add v3 to the Versions table and mark v2 as Maintained.
+1. Copy `anti-gravity/v2/` to `anti-gravity/v3/` and make the changes there. Leave `anti-gravity/v2/` alone apart from critical fixes.
+2. Write `anti-gravity/v3/index.html` with the breaking changes and a migration table.
+3. Point `index.html` at `anti-gravity/v3/anti-gravity.css`, add v3 to the Versions table and mark v2 as Maintained.
 
 ## Keeping copies in sync
 
 The CSS also lives outside this repo. Always copy **from** this repo, never into it:
 
-1. `v2/anti-gravity.css` here is the source. Edit only this file.
+1. `anti-gravity/v2/anti-gravity.css` here is the source. Edit only this file.
 2. The Anti-Gravity Design System on Claude: replace `components/bundle.css` with the new file and note the version.
 3. Any project that keeps a local copy instead of linking to the hosted file: replace its copy.
 
