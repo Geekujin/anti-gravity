@@ -1,12 +1,12 @@
 /*!
- * cyber-deck v1.0
+ * cyber-deck v1.1
  * A neo-militarist cyberpunk interface style with a touch of kitsch:
  * red line-frames on warm black, asymmetric cut corners, hanging header tabs,
  * edge bars, rulers, serials and a cyan scanner accent.
  *
  * Usage
  *   <link rel="stylesheet" href="cyber-deck.css">
- *   <html class="cd" data-theme="night">      (or data-theme="hazard")
+ *   <html class="cd" data-theme="night">   (or "hazard", "signal")
  *
  * Sections: 1 Tokens | 2 Base elements | 3 Components | 4 Utilities
  * Components use the cd- prefix. Decoration (serials, rulers, data blocks)
@@ -17,8 +17,8 @@
 
 /* ==========================================================================
    1. TOKENS - generated from tokens.json
-   Night is the default. Set data-theme="hazard" on <html> (or any element)
-   for warning-yellow ground.
+   Night is the default. Set data-theme on <html> (or any element):
+   "hazard" for warning-yellow ground, "signal" for crimson red on void black.
    ========================================================================== */
 
 :root, [data-theme="night"] {
@@ -58,6 +58,25 @@
   --success: #00662f;
   --glow-primary: none;
   --glow-accent: none;
+}
+
+[data-theme="signal"] {
+  --bg: #111113;
+  --surface-100: #151518;
+  --surface-200: #19191d;
+  --surface-300: #232328;
+  --ink: #f2f1ee;
+  --ink-muted: #9a9aa2;
+  --primary: #ff2a3d;
+  --primary-wash: #2a0b10;
+  --on-primary: #111113;
+  --danger: var(--primary);
+  --line: #9a2533;
+  --accent: #4ff3f9;
+  --hazard: #f9e900;
+  --success: #1ded83;
+  --glow-primary: 0 0 18px rgba(255, 42, 61, 0.45);
+  --glow-accent: 0 0 16px rgba(79, 243, 249, 0.4);
 }
 
 :root {
@@ -762,7 +781,7 @@
   color: var(--primary);
   white-space: nowrap;
 }
-@media (max-width: 640px) { .cd-section > .cd-label { display: none; } }
+@media (max-width: 640px) { .cd-section > .cd-label { display: none; } .cd-section__title { white-space: normal; text-wrap: balance; } .cd-section__rule { min-width: 24px; } }
 .cd-section__rule {
   position: relative;
   flex: 1;
@@ -1106,6 +1125,8 @@
   border-bottom: 1px solid var(--primary);
 }
 .cd-nav__brand {
+  white-space: nowrap;
+  flex: none;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 20px;

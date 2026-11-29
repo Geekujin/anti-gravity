@@ -1,13 +1,714 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="cd" data-theme="night">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>cyber-deck</title>
-<meta http-equiv="refresh" content="0; url=v1/">
-<link rel="canonical" href="https://style.rogues.nexus/cyber-deck/v1/">
-<script>location.replace('v1/' + location.hash);</script>
+<meta name="description" content="cyber-deck: a neo-militarist cyberpunk stylesheet. How to use it, and every element it styles.">
+<link rel="stylesheet" href="v1/cyber-deck.css">
+<style>
+  /* Page-only helpers for the docs. Not part of cyber-deck.css. */
+  html { scroll-padding-top: 120px; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; }
+  .doc-nav { position: sticky; top: 0; z-index: 20; }
+  .doc-nav .cd-nav__links { overflow-x: auto; scrollbar-width: none; }
+  .doc-nav .cd-nav__links::-webkit-scrollbar { display: none; }
+  .doc-nav .cd-nav__link { white-space: nowrap; }
+  .theme-set { display: inline-flex; gap: 4px; }
+  .theme-btn { min-height: 32px; padding: 0 10px; border: 1px solid var(--line); background: transparent; color: var(--ink-muted); font: 12px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
+  .theme-btn:hover { color: var(--ink); border-color: var(--ink-muted); }
+  .theme-btn[aria-pressed="true"], .theme-btn[aria-pressed="true"]:hover { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+  .doc-shell { display: grid; grid-template-columns: 16px minmax(0, 1fr) 16px; gap: 20px; padding: 0 16px; }
+  .doc-rail { position: sticky; top: 72px; height: calc(100vh - 88px); }
+  .doc-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 80px; padding: 40px 0 96px; }
+  @media (max-width: 760px) { .doc-shell { grid-template-columns: minmax(0, 1fr); } .doc-rail { display: none; } }
+  .hero { padding: 40px 32px 36px; }
+  @media (max-width: 640px) { .hero { padding: 28px 18px; } }
+  .hero__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 28px; }
+  .hero h1 { margin-bottom: 18px; }
+  .hero .lede { font-size: 20px; line-height: 28px; max-width: 64ch; }
+  .section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .section__intro { margin: 0; max-width: 72ch; }
+  .spec { display: grid; gap: 14px; min-width: 0; align-content: start; }
+  .spec > code.cd-spec { font-family: var(--font-mono); font-size: 13px; color: var(--primary); background: none; padding: 0; }
+  .spec-note { margin: 0; max-width: 72ch; color: var(--ink-muted); font-size: 15px; line-height: 21px; }
+  .snippet { border-top: 1px solid var(--line); padding-top: 6px; margin: 0; }
+  .snippet > summary { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0; font-family: var(--font-mono); font-size: 12px; font-weight: 400; letter-spacing: 0.14em; color: var(--ink-muted); }
+  .snippet > summary::before { content: "+"; width: auto; height: auto; border: 0; transform: none; color: var(--primary); }
+  .snippet[open] > summary::before { content: "-"; transform: none; }
+  .snippet > :not(summary) { padding-left: 0; }
+  .snippet pre { margin: 6px 0 0; max-height: 380px; font-size: 13px; line-height: 19px; }
+  .snippet__copy { margin-left: auto; min-height: 30px; padding: 0 10px; border: 1px solid var(--line); background: transparent; color: var(--ink-muted); font: 11px var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
+  .snippet__copy:hover { color: var(--ink); border-color: var(--ink-muted); }
+  .steps { display: grid; gap: 32px; }
+  .step { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; align-items: start; }
+  .step__num { font-family: var(--font-display); font-weight: 700; font-size: 28px; line-height: 1; color: var(--primary); }
+  .step__body { display: grid; gap: 12px; min-width: 0; }
+  .step__body h3 { margin: 0; }
+  @media (max-width: 640px) { .step { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 32px 28px; align-items: start; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 28px 24px; align-items: start; }
+  .tokens { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+  .token { display: grid; gap: 6px; }
+  .token__chip { height: 56px; border: 1px solid var(--line); }
+  .token code { background: none; padding: 0; color: var(--ink); font-size: 13px; }
+  .token__val { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; color: var(--ink-muted); }
+  .type-row { display: grid; grid-template-columns: minmax(150px, 220px) minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .type-row > code { background: none; padding: 0; color: var(--primary); font-size: 13px; }
+  @media (max-width: 640px) { .type-row { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
+  .table-wrap { overflow-x: auto; }
+  .table-wrap table { margin: 0; min-width: 520px; }
+  .ai-note { display: grid; gap: 8px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .doc-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .cut-warning { position: sticky; top: 0; z-index: 99; padding: 14px 18px; background: #ff5a50; color: #0c0708; font: 600 15px/1.4 monospace; }
+</style>
 </head>
 <body>
-<p>cyber-deck lives at <a href="v1/">cyber-deck/v1/</a>.</p>
+
+<!-- ===== Nav bar (.cd-nav) ===== -->
+<nav class="cd-nav doc-nav" aria-label="Sections">
+  <a class="cd-nav__brand" href="#top">cyber-deck</a>
+  <ul class="cd-nav__links" id="site-nav">
+    <li><a class="cd-nav__link" href="#start" aria-current="page">Start</a></li>
+    <li><a class="cd-nav__link" href="#colour">Colour</a></li>
+    <li><a class="cd-nav__link" href="#type">Type</a></li>
+    <li><a class="cd-nav__link" href="#text">Text</a></li>
+    <li><a class="cd-nav__link" href="#frames">Frames</a></li>
+    <li><a class="cd-nav__link" href="#decoration">Decoration</a></li>
+    <li><a class="cd-nav__link" href="#controls">Controls</a></li>
+    <li><a class="cd-nav__link" href="#forms">Forms</a></li>
+    <li><a class="cd-nav__link" href="#feedback">Feedback</a></li>
+    <li><a class="cd-nav__link" href="#data">Data</a></li>
+    <li><a class="cd-nav__link" href="#patterns">Patterns</a></li>
+    <li><a class="cd-nav__link" href="#versions">Versions</a></li>
+  </ul>
+  <span class="cd-nav__status">
+    <span class="theme-set" role="group" aria-label="Theme">
+      <button class="theme-btn" type="button" data-set-theme="night" aria-pressed="true">Night</button>
+      <button class="theme-btn" type="button" data-set-theme="hazard" aria-pressed="false">Hazard</button>
+      <button class="theme-btn" type="button" data-set-theme="signal" aria-pressed="false">Signal</button>
+    </span>
+  </span>
+</nav>
+
+<div class="doc-shell" id="top">
+  <div class="cd-ruler doc-rail" aria-hidden="true"></div>
+
+  <main class="doc-main">
+
+    <!-- ===== Header ===== -->
+    <header class="hero cd-surface-1 cd-scan">
+      <div class="hero__bar">
+        <span class="cd-label">ID:CD-0x01 &#xB7; v1.1 &#xB7; style.rogues.nexus</span>
+        <span class="cd-barcode" aria-hidden="true"></span>
+        <span class="cd-row" style="gap:8px"><i class="cd-dot"></i><span class="cd-label">Uplink // stable</span></span>
+      </div>
+      <h1 class="cd-glitch">cyber-deck</h1>
+      <p class="lede">A neo-militarist stylesheet with a touch of kitsch: red line-frames, cut corners, hanging header tabs, edge bars, rulers and serials. One file, no framework, no build step. Link it, add one class, and plain HTML picks up the look; the <code>cd-*</code> classes on this page add the rest.</p>
+      <p class="spec-note" style="margin-top:12px">Every example below is live. Its label is the class that draws it; open <b>Code</b> under any example for markup you can copy. The theme buttons in the bar restyle the whole page.</p>
+    </header>
+
+    <!-- ===== 00 Start ===== -->
+    <section class="section" id="start">
+      <div class="cd-section"><span class="cd-index"><b>00</b></span><h2 class="cd-section__title">Getting started</h2><span class="cd-section__rule"></span></div>
+      <p class="section__intro">Five minutes from a blank page to a working layout.</p>
+      <div class="steps">
+        <div class="step"><div class="step__num">01</div><div class="step__body">
+          <h3>Link the stylesheet</h3>
+          <p class="spec-note">Add this to the <code>&lt;head&gt;</code> of every page. The <code>/cyber-deck/v1/</code> file updates in place with fixes and new elements, and never with changes that break your markup.</p>
+<pre><code>&lt;link rel="stylesheet" href="https://style.rogues.nexus/cyber-deck/v1/cyber-deck.css"&gt;</code></pre>
+        </div></div>
+        <div class="step"><div class="step__num">02</div><div class="step__body">
+          <h3>Set the class and the theme</h3>
+          <p class="spec-note"><code>class="cd"</code> switches the styles on, and <code>data-theme</code> picks the palette. Put both on <code>&lt;html&gt;</code>, or put the class on <code>&lt;body&gt;</code> if you prefer.</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang="en" class="cd" data-theme="night"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Example Site&lt;/title&gt;
+  &lt;link rel="stylesheet" href="https://style.rogues.nexus/cyber-deck/v1/cyber-deck.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;nav class="cd-nav" aria-label="Main"&gt;
+    &lt;a class="cd-nav__brand" href="/"&gt;Example&lt;/a&gt;
+    &lt;ul class="cd-nav__links"&gt;
+      &lt;li&gt;&lt;a class="cd-nav__link" href="/" aria-current="page"&gt;Home&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a class="cd-nav__link" href="/projects/"&gt;Projects&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+  &lt;main class="cd-container cd-stack cd-stack--lg"&gt;
+    &lt;h1&gt;Example&lt;/h1&gt;
+    &lt;p&gt;Plain HTML is styled already.&lt;/p&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Attribute</th><th>Values</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td class="cd-mono">class="cd"</td><td class="cd-mono">on &lt;html&gt; or &lt;body&gt;</td><td>Without it, plain elements are left alone, so the stylesheet can sit beside other CSS.</td></tr>
+              <tr><td class="cd-mono">data-theme</td><td class="cd-mono">night &#xB7; hazard &#xB7; signal</td><td>Night is the default. Works on any element, so one panel can run a different theme.</td></tr>
+            </tbody>
+          </table></div>
+        </div></div>
+        <div class="step"><div class="step__num">03</div><div class="step__body">
+          <h3>Write plain HTML, then add components</h3>
+          <p class="spec-note">Inside a <code>.cd</code> root, headings, text, links, lists, quotes, code, tables, every form control, <code>progress</code>, <code>meter</code>, <code>details</code> and <code>dialog</code> are styled with no classes. Element styles use <code>:where()</code>, so any class you add always wins.</p>
+          <p class="spec-note">A plain <code>&lt;button&gt;</code> is only styled automatically when it has no class. Use <code>cd-btn</code> for the full component.</p>
+        </div></div>
+        <div class="step"><div class="step__num">04</div><div class="step__body">
+          <h3>Mark state for people and screen readers</h3>
+          <p class="spec-note">The stylesheet draws state from accessibility attributes, so what people see and what assistive tech announces agree.</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Attribute</th><th>Use it on</th><th>Effect</th></tr></thead>
+            <tbody>
+              <tr><td class="cd-mono">aria-current="page"</td><td>Nav links</td><td>Red label and a bar on the nav's floor.</td></tr>
+              <tr><td class="cd-mono">aria-selected</td><td>Tabs</td><td>Fills the selected tab.</td></tr>
+              <tr><td class="cd-mono">aria-pressed</td><td>Cards and toggles</td><td>Pair with <code>.is-selected</code> on the bracket wrapper.</td></tr>
+              <tr><td class="cd-mono">role="alert"</td><td>Danger alerts</td><td>Announces the alert as it appears.</td></tr>
+              <tr><td class="cd-mono">aria-hidden="true"</td><td>Serials, rulers, data blocks, barcodes</td><td>Hides decoration from screen readers.</td></tr>
+            </tbody>
+          </table></div>
+        </div></div>
+        <div class="step"><div class="step__num">05</div><div class="step__body">
+          <h3>Optional: self-hosted fonts and a load check</h3>
+          <p class="spec-note">Fonts load from Google Fonts through an <code>@import</code> at the top of the stylesheet. To keep visitors off Google, serve Chakra Petch, Rajdhani and Share Tech Mono yourself, delete the <code>@import</code> line from your copy, and add your own <code>@font-face</code> rules.</p>
+          <p class="spec-note">The stylesheet ends with a marker, so a page can tell whether the whole file arrived:</p>
+<pre><code>if (!getComputedStyle(document.documentElement).getPropertyValue('--cd-loaded').trim()) {
+  console.warn('cyber-deck.css did not load completely');
+}</code></pre>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- ===== 01 Colour ===== -->
+    <section class="section" id="colour">
+      <div class="cd-section"><span class="cd-index"><b>01</b></span><h2 class="cd-section__title">Colour</h2><span class="cd-section__rule"></span></div>
+      <p class="section__intro">Three themes share one set of names, so components never change between them. The values below follow the theme picked in the bar.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Theme</th><th>Ground</th><th>Voice</th><th>Use it for</th></tr></thead>
+        <tbody>
+          <tr><td class="cd-mono">night</td><td>Warm red-black</td><td>Red #FF5A50</td><td>The default. Screens, dashboards, most sites.</td></tr>
+          <tr><td class="cd-mono">hazard</td><td>Warning yellow</td><td>Black, with deep red #B00020 for danger only</td><td>Print, daylight dashboards, being seen across a room.</td></tr>
+          <tr><td class="cd-mono">signal</td><td>Neutral void black</td><td>Signal red #FF2A3D</td><td>Pages beside Anti-Gravity, or a cooler crimson red.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="tokens" id="token-grid"></div>
+      <div class="grid-2">
+        <div class="spec">
+          <code class="cd-spec">data-theme on any element</code>
+          <p class="spec-note">A theme applies to everything inside the element that carries it. Here one panel runs Hazard inside the page's theme.</p>
+          <section class="cd-panel" data-theme="hazard">
+            <span class="cd-panel__tab">Hazard zone</span>
+            <span class="cd-panel__serial" aria-hidden="true">HZ.01</span>
+            <div class="cd-panel__body">Yellow ground, black voice. Errors stay red.</div>
+          </section>
+        </div>
+        <div class="spec">
+          <code class="cd-spec">Rules</code>
+          <ul>
+            <li>Ground about 80% of a screen, the voice colour 10&#x2013;15%, cyan under 10%.</li>
+            <li>Yellow means caution or kitsch, never decoration.</li>
+            <li><code>danger</code> is for errors and danger only.</li>
+            <li>Status is never colour alone: add a word or an arrow.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 02 Type ===== -->
+    <section class="section" id="type">
+      <div class="cd-section"><span class="cd-index"><b>02</b></span><h2 class="cd-section__title">Type</h2><span class="cd-section__rule"></span><span class="cd-label">Chakra Petch // Rajdhani // Share Tech Mono</span></div>
+      <div>
+        <div class="type-row"><code>h1 &#xB7; 64px</code><h1 style="margin:0">Heading one</h1></div>
+        <div class="type-row"><code>h2 &#xB7; 40px</code><h2 style="margin:0">Heading two</h2></div>
+        <div class="type-row"><code>h3 &#xB7; 22px</code><h3 style="margin:0">Heading three</h3></div>
+        <div class="type-row"><code>h4 &#xB7; 17px</code><h4 style="margin:0">Heading four</h4></div>
+        <div class="type-row"><code>h5 &#xB7; h6 &#xB7; 12px mono</code><div><h5 style="margin:0 0 4px">Heading five</h5><h6 style="margin:0">Heading six</h6></div></div>
+        <div class="type-row"><code>body &#xB7; 17px Rajdhani</code><p style="margin:0">Payment clears when the package does. Not before.</p></div>
+        <div class="type-row"><code>.cd-label &#xB7; 12px mono</code><span class="cd-label">// SYS.04 &#x2014; Subnet</span></div>
+        <div class="type-row"><code>.cd-readout__value &#xB7; 48px</code><span class="cd-readout__value">87.4</span></div>
+      </div>
+      <p class="spec-note">Display text is always uppercase; the stylesheet does it for you. Rajdhani runs small, so body text is 17px.</p>
+    </section>
+
+    <!-- ===== 03 Text ===== -->
+    <section class="section" id="text">
+      <div class="cd-section"><span class="cd-index"><b>03</b></span><h2 class="cd-section__title">Text &amp; code</h2><span class="cd-section__rule"></span></div>
+      <div class="grid-2">
+        <div class="spec">
+          <code class="cd-spec">p &#xB7; a &#xB7; strong &#xB7; em &#xB7; code &#xB7; kbd &#xB7; mark &#xB7; del &#xB7; ins &#xB7; abbr &#xB7; small</code>
+          <p>Links run in <a href="#text">coolant cyan</a>. Text can be <strong>strong</strong> or <em>emphasised</em>, carry <code>inline code</code> and <kbd>Ctrl</kbd>+<kbd>K</kbd>, be <mark>highlighted</mark>, <del>retracted</del> or <ins>corrected</ins>. <abbr title="Intrusion Countermeasures Electronics">ICE</abbr> gets a dotted underline. <small>Small print says what the large print didn't.</small></p>
+        </div>
+        <div class="spec">
+          <code class="cd-spec">blockquote &#xB7; footer</code>
+          <blockquote>
+            <p>Every system is secure until somebody bothers to look.</p>
+            <footer>Field notes, page 12</footer>
+          </blockquote>
+        </div>
+        <div class="spec">
+          <code class="cd-spec">ul &#xB7; ol &#xB7; dl</code>
+          <ul><li>Square bullets, rotated</li><li>One idea per line</li></ul>
+          <ol><li>Numbered in mono</li><li>With leading zeros</li></ol>
+          <dl><dt>Handle</dt><dd>Ghost-in-residence</dd><dt>Clearance</dt><dd>T2</dd></dl>
+        </div>
+        <div class="spec">
+          <code class="cd-spec">pre[data-label] &#xB7; hr</code>
+          <p class="spec-note">A <code>data-label</code> on <code>pre</code> becomes a header tab. A plain <code>hr</code> draws the stepped rule.</p>
+          <pre data-label="config.yaml"><code>uplink:
+  host: node-0417.local
+  retries: 3</code></pre>
+          <hr>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 04 Frames ===== -->
+    <section class="section" id="frames">
+      <div class="cd-section"><span class="cd-index"><b>04</b></span><h2 class="cd-section__title">Frames</h2><span class="cd-section__rule"></span></div>
+      <p class="section__intro">The panel is the base container: a line frame with a small cut top-right and a large one bottom-left, a header tab hanging from the top line, a solid edge bar on the right and a rotated serial beside it.</p>
+      <div class="grid-3">
+        <div class="spec">
+          <code class="cd-spec">.cd-panel &#xB7; __tab &#xB7; __serial &#xB7; __body &#xB7; __foot</code>
+          <section class="cd-panel">
+            <span class="cd-panel__tab">Active gig</span>
+            <span class="cd-panel__serial" aria-hidden="true">JOB.0417</span>
+            <div class="cd-panel__body">Retrieve the package from level 4. The client says it is quiet.</div>
+            <div class="cd-panel__foot"><span class="cd-label">// Payout &#x20AC;$ 4,200</span><span class="cd-index"><b>1</b></span></div>
+          </section>
+        </div>
+        <div class="spec">
+          <code class="cd-spec">.cd-panel--live</code>
+          <p class="spec-note">Solid danger frame with a glow. One per view: the panel that needs eyes on it now.</p>
+          <section class="cd-panel cd-panel--live">
+            <span class="cd-panel__tab">Breach</span>
+            <span class="cd-panel__serial" aria-hidden="true">SUB.07</span>
+            <div class="cd-panel__body">Unknown daemon on subnet 7. Trace running.</div>
+          </section>
+        </div>
+        <div class="spec">
+          <code class="cd-spec">.cd-panel__tab--kitsch</code>
+          <p class="spec-note">The yellow tab, slanted both ends, for consumer and entertainment content. One per view.</p>
+          <section class="cd-panel">
+            <span class="cd-panel__tab cd-panel__tab--kitsch">Featured</span>
+            <span class="cd-panel__serial" aria-hidden="true">BD.2207</span>
+            <div class="cd-panel__body">Premium recording. Feelings sold separately.</div>
+            <div class="cd-panel__foot"><span class="cd-barcode" aria-hidden="true"></span><span class="cd-tag cd-tag--new">New</span></div>
+          </section>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="spec">
+          <code class="cd-spec">.cd-panel--plain</code>
+          <p class="spec-note">No edge bar or serial gap, for small tiles such as readouts.</p>
+          <section class="cd-panel cd-panel--plain">
+            <div class="cd-panel__body">A plain frame. Still cut, still lined.</div>
+          </section>
+        </div>
+        <div class="spec">
+          <code class="cd-spec">.cd-section &#xB7; .cd-index &#xB7; __title &#xB7; __rule</code>
+          <p class="spec-note">Section header: index badge, title, and a rule that steps down at its end. A trailing label is optional and hides on phones.</p>
+          <div class="cd-section"><span class="cd-index"><b>2</b></span><h3 class="cd-section__title">Job board</h3><span class="cd-section__rule"></span><span class="cd-label">3 open</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 05 Decoration ===== -->
+    <section class="section" id="decoration">
+      <div class="cd-section"><span class="cd-index"><b>05</b></span><h2 class="cd-section__title">Decoration</h2><span class="cd-section__rule"></span></div>
+      <p class="section__intro">Hardware detailing for edges and corners. All of it is decoration: mark it <code>aria-hidden="true"</code> and never put anything a person needs to read in it.</p>
+      <div class="grid-2">
+        <div class="spec">
+          <code class="cd-spec">.cd-ruler &#xB7; --right &#xB7; --h</code>
+          <p class="spec-note">Tick rails for the outer edges of a screen. Never inside a panel.</p>
+          <div style="display:grid;grid-template-columns:auto 1fr auto;gap:20px;height:120px;align-items:center">
+            <div class="cd-ruler" aria-hidden="true" style="height:120px"></div>
+            <div class="cd-ruler cd-ruler--h" aria-hidden="true"></div>
+            <div class="cd-ruler cd-ruler--right" aria-hidden="true" style="height:120px"></div>
+          </div>
+        </div>
+        <div class="spec">
+          <code class="cd-spec">.cd-data &#xB7; .cd-barcode &#xB7; --hazard &#xB7; .cd-binary</code>
+          <p class="spec-note">Micro telemetry for a screen corner. One data block per screen.</p>
+          <div class="cd-row" style="gap:28px;align-items:flex-end">
+            <div class="cd-data" aria-hidden="true"><span>NODE 0417-A<br>SUBNET 07</span><span><span class="cd-data__hi">0.46554</span><br>3.25604</span></div>
+            <span class="cd-barcode" aria-hidden="true"></span>
+            <span class="cd-barcode cd-barcode--hazard" aria-hidden="true"></span>
+            <span class="cd-binary" aria-hidden="true">0101
+1011
+1101</span>
+          </div>
+        </div>
+        <div class="spec">
+          <code class="cd-spec">.cd-marker &#xB7; __letter &#xB7; __fine &#xB7; __label</code>
+          <p class="spec-note">Kitsch: a boxed letter with fine print, for steps or zones. Three to five per screen, in order.</p>
+          <div class="cd-row" style="gap:32px;align-items:flex-start">
+            <div class="cd-marker"><span class="cd-marker__letter">A</span><span class="cd-marker__fine">Enter the customer ID.</span><span class="cd-label cd-marker__label">User</span></div>
+            <div class="cd-marker"><span class="cd-marker__letter">B</span><span class="cd-marker__fine">Clearance decides what you see.</span><span class="cd-label cd-marker__label">Security level</span></div>
+          </div>
+        </div>
+        <div class="spec">
+          <code class="cd-spec">.cd-glitch &#xB7; .cd-scan &#xB7; .cd-dot</code>
+          <p class="spec-note">A chromatic split for one element per view, a scanline overlay for hero areas, and a diamond status dot.</p>
+          <div class="cd-scan cd-surface-2" style="padding:20px">
+            <span class="cd-glitch cd-display" style="font-size:28px;font-weight:700;color:var(--primary)">Breach</span>
+            <span class="cd-row" style="gap:8px;margin-top:8px"><i class="cd-dot"></i><span class="cd-label">Online</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 06 Controls ===== -->
+    <section class="section" id="controls">
+      <div class="cd-section"><span class="cd-index"><b>06</b></span><h2 class="cd-section__title">Buttons, tags &amp; tabs</h2><span class="cd-section__rule"></span></div>
+      <div class="spec">
+        <code class="cd-spec">.cd-btn-wrap &gt; .cd-btn &#xB7; --ghost &#xB7; --accent &#xB7; --sm &#xB7; :disabled</code>
+        <p class="spec-note">One solid button per view. Labels are verbs, two words at most. The wrapper draws the focus ring, because the cut corners would hide an outline.</p>
+        <div class="cd-row">
+          <span class="cd-btn-wrap"><button class="cd-btn" type="button">Jack in</button></span>
+          <span class="cd-btn-wrap"><button class="cd-btn cd-btn--ghost" type="button">View contract</button></span>
+          <span class="cd-btn-wrap"><button class="cd-btn cd-btn--accent" type="button">Scan</button></span>
+          <span class="cd-btn-wrap"><button class="cd-btn cd-btn--sm" type="button">Track</button></span>
+          <span class="cd-btn-wrap"><button class="cd-btn" type="button" disabled>Locked</button></span>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="spec">
+          <code class="cd-spec">.cd-tag &#xB7; --solid &#xB7; --accent &#xB7; --success &#xB7; --hazard &#xB7; --new</code>
+          <p class="spec-note">One word, uppercase. The word carries the meaning; colour backs it up.</p>
+          <div class="cd-row" style="gap:10px">
+            <span class="cd-tag">Wanted</span>
+            <span class="cd-tag cd-tag--solid">Priority</span>
+            <span class="cd-tag cd-tag--accent">Scanned</span>
+            <span class="cd-tag cd-tag--success">Online</span>
+            <span class="cd-tag cd-tag--hazard">Caution</span>
+            <span class="cd-tag cd-tag--new">New</span>
+          </div>
+        </div>
+        <div class="spec">
+          <code class="cd-spec">.cd-tabs &gt; .cd-tab[aria-selected]</code>
+          <p class="spec-note">Four to six tabs. They scroll sideways on narrow screens.</p>
+          <div class="cd-tabs js-tabs" role="tablist" aria-label="Stash">
+            <button class="cd-tab" type="button" role="tab" aria-selected="true">Inventory</button>
+            <button class="cd-tab" type="button" role="tab" aria-selected="false">Implants</button>
+            <button class="cd-tab" type="button" role="tab" aria-selected="false">Journal</button>
+          </div>
+        </div>
+      </div>
+      <div class="spec">
+        <code class="cd-spec">.cd-nav &#xB7; __brand &#xB7; __links &#xB7; __link &#xB7; __status</code>
+        <p class="spec-note">The current page gets <code>aria-current="page"</code>. On phones the links move to their own scrolling row.</p>
+        <nav class="cd-nav" aria-label="Example">
+          <a class="cd-nav__brand" href="#controls">Example</a>
+          <ul class="cd-nav__links">
+            <li><a class="cd-nav__link" href="#controls" aria-current="page">Map</a></li>
+            <li><a class="cd-nav__link" href="#controls">Gigs</a></li>
+            <li><a class="cd-nav__link" href="#controls">Stash</a></li>
+          </ul>
+          <span class="cd-nav__status"><i class="cd-dot"></i><span class="cd-label">Uplink // stable</span></span>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ===== 07 Forms ===== -->
+    <section class="section" id="forms">
+      <div class="cd-section"><span class="cd-index"><b>07</b></span><h2 class="cd-section__title">Forms</h2><span class="cd-section__rule"></span></div>
+      <p class="section__intro">Every control is styled with no classes. A fieldset's legend becomes a header tab; checkboxes are squares and radios are diamonds.</p>
+      <div class="grid-2">
+        <div class="spec">
+          <code class="cd-spec">fieldset &#xB7; legend &#xB7; label &#xB7; input &#xB7; select &#xB7; textarea</code>
+          <fieldset>
+            <legend>Identity</legend>
+            <div class="cd-stack">
+              <div><label for="f-handle">Handle</label><input id="f-handle" placeholder="enter alias"></div>
+              <div><label for="f-tier">Clearance</label><select id="f-tier"><option>T1 &#x2014; Street</option><option selected>T2 &#x2014; Contractor</option></select></div>
+              <div><label for="f-note">Notes</label><textarea id="f-note" placeholder="Anything the fixer should know."></textarea></div>
+            </div>
+          </fieldset>
+        </div>
+        <div class="spec">
+          <code class="cd-spec">checkbox &#xB7; radio &#xB7; range &#xB7; color &#xB7; file &#xB7; submit</code>
+          <div class="cd-stack">
+            <div><input type="checkbox" id="c1" checked><label for="c1">Encrypt uplink</label></div>
+            <div><input type="radio" name="approach" id="r1" checked><label for="r1">Quiet approach</label></div>
+            <div><input type="radio" name="approach" id="r2"><label for="r2">Loud approach</label></div>
+            <div><label for="f-range">Signal strength</label><input id="f-range" type="range" value="64"></div>
+            <div class="cd-row"><input type="color" value="#ff5a50" aria-label="Accent colour"><input type="file" aria-label="Upload shard"></div>
+            <div class="cd-row"><input type="submit" value="Commit"><button type="reset">Reset</button></div>
+          </div>
+        </div>
+        <div class="spec">
+          <code class="cd-spec">.cd-field &#xB7; __label &#xB7; .cd-input &#xB7; __help &#xB7; --error</code>
+          <p class="spec-note">The component version, with a prompt caret and help line. Error help says what happens next, not just what went wrong.</p>
+          <div class="cd-stack">
+            <label class="cd-field" style="margin:0">
+              <span class="cd-label cd-field__label">Handle</span>
+              <input class="cd-input" placeholder="enter alias">
+              <span class="cd-field__help">Shown to fixers.</span>
+            </label>
+            <label class="cd-field cd-field--error" style="margin:0">
+              <span class="cd-label cd-field__label">Access key</span>
+              <input class="cd-input" value="0x7F3A-ICE">
+              <span class="cd-field__help">Key rejected. Third attempt locks the terminal.</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 08 Feedback ===== -->
+    <section class="section" id="feedback">
+      <div class="cd-section"><span class="cd-index"><b>08</b></span><h2 class="cd-section__title">Feedback</h2><span class="cd-section__rule"></span></div>
+      <div class="spec">
+        <code class="cd-spec">.cd-alert &#xB7; --hazard &#xB7; --info &#xB7; --success &#xB7; __title &#xB7; __text</code>
+        <p class="spec-note">The default alert is danger and uses <code>role="alert"</code>. Titles state the fact; the text says what to do.</p>
+        <div class="cd-stack">
+          <div class="cd-alert" role="alert"><p class="cd-alert__title">Trace detected</p><p class="cd-alert__text">Something is reading your packets back. Disconnect or finish quickly.</p></div>
+          <div class="cd-alert cd-alert--hazard"><p class="cd-alert__title">Unverified client</p><p class="cd-alert__text">No reputation on file. Payment in escrow only.</p></div>
+          <div class="cd-alert cd-alert--info"><p class="cd-alert__title">Scan complete</p><p class="cd-alert__text">3 devices, 1 camera, 0 friends.</p></div>
+          <div class="cd-alert cd-alert--success"><p class="cd-alert__title">Transfer cleared</p><p class="cd-alert__text">Funds landed. Nobody asked where from.</p></div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="spec">
+          <code class="cd-spec">.cd-meter &#xB7; --accent &#xB7; --success &#xB7; .cd-meter__row</code>
+          <p class="spec-note">Twenty slanted segments; set <code>--segments</code> for another count. Give it <code>role="meter"</code> and the value.</p>
+          <div>
+            <div class="cd-meter__row"><span class="cd-label">Health</span><span class="cd-label cd-label--primary">70%</span></div>
+            <div class="cd-meter" role="meter" aria-label="Health" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div>
+            <div class="cd-meter__row"><span class="cd-label">RAM</span><span class="cd-label cd-label--primary">35%</span></div>
+            <div class="cd-meter cd-meter--accent" role="meter" aria-label="RAM" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="spec">
+          <code class="cd-spec">progress &#xB7; meter</code>
+          <div><label for="p1">Download</label><progress id="p1" max="100" value="62">62%</progress></div>
+          <div><label for="m1">Battery</label><meter id="m1" min="0" max="100" low="25" high="75" optimum="90" value="81">81%</meter></div>
+          <div><label for="m2">Stealth</label><meter id="m2" min="0" max="100" low="25" high="75" optimum="90" value="18">18%</meter></div>
+        </div>
+        <div class="spec">
+          <code class="cd-spec">details &#xB7; summary</code>
+          <details open><summary>What happens to my data?</summary><p>It stays on this machine.</p></details>
+          <details><summary>Can I change the theme?</summary><p>Set <code>data-theme</code> on the root.</p></details>
+        </div>
+        <div class="spec">
+          <code class="cd-spec">dialog</code>
+          <p class="spec-note">A plain <code>dialog</code> gets the panel's cut-corner frame. Open it with <code>showModal()</code>.</p>
+          <div class="cd-row snip-skip"><span class="cd-btn-wrap"><button class="cd-btn cd-btn--ghost js-open-dialog" type="button">Open dialog</button></span></div>
+          <dialog id="demo-dialog" aria-labelledby="dlg-title">
+            <h3 id="dlg-title">Confirm drop</h3>
+            <p>Drop 5 junk items for &#x20AC;$ 3,768? This can't be undone.</p>
+            <form method="dialog" class="cd-row"><span class="cd-btn-wrap"><button class="cd-btn" value="ok">Confirm</button></span><span class="cd-btn-wrap"><button class="cd-btn cd-btn--ghost" value="cancel">Cancel</button></span></form>
+          </dialog>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 09 Data ===== -->
+    <section class="section" id="data">
+      <div class="cd-section"><span class="cd-index"><b>09</b></span><h2 class="cd-section__title">Data</h2><span class="cd-section__rule"></span></div>
+      <div class="spec">
+        <code class="cd-spec">.cd-readout &#xB7; __value &#xB7; __unit &#xB7; __delta--up &#xB7; __delta--down</code>
+        <p class="spec-note">One number per card. Delta colour follows meaning, not direction: rising heat is bad, rising money is good.</p>
+        <div class="grid-3">
+          <section class="cd-panel cd-panel--plain" style="padding:16px"><div class="cd-readout"><span class="cd-label">// Eddies</span><span><span class="cd-readout__value">48,250</span><span class="cd-readout__unit">&#x20AC;$</span></span><span class="cd-readout__delta cd-readout__delta--up">&#x25B2; 12.4% / 24H</span></div></section>
+          <section class="cd-panel cd-panel--plain" style="padding:16px"><div class="cd-readout"><span class="cd-label">// Heat</span><span><span class="cd-readout__value">87.4</span><span class="cd-readout__unit">%</span></span><span class="cd-readout__delta cd-readout__delta--down">&#x25B2; 31.0% / 1H</span></div></section>
+        </div>
+      </div>
+      <div class="spec">
+        <code class="cd-spec">.cd-bracket &gt; .cd-card &#xB7; .is-selected &#xB7; __top &#xB7; __value</code>
+        <p class="spec-note">Selectable tiles. The brackets sit on the wrapper, because the card itself is clipped. Click to select.</p>
+        <div class="grid-3 js-cards" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">
+          <div class="cd-bracket"><button class="cd-card" type="button" aria-pressed="false"><span class="cd-card__top"><span class="cd-label">// Shard</span></span><span class="cd-card__value">24</span><span class="cd-label">Data</span></button></div>
+          <div class="cd-bracket is-selected"><button class="cd-card" type="button" aria-pressed="true"><span class="cd-card__top"><span class="cd-label cd-label--primary">// Deck</span><span class="cd-tag cd-tag--new">New</span></span><span class="cd-card__value">Mk.4</span><span class="cd-label">Cyberdeck</span></button></div>
+          <div class="cd-bracket"><button class="cd-card" type="button" aria-pressed="false"><span class="cd-card__top"><span class="cd-label">// Optic</span></span><span class="cd-card__value">3</span><span class="cd-label">Implant</span></button></div>
+        </div>
+      </div>
+      <div class="spec">
+        <code class="cd-spec">table &#xB7; caption &#xB7; .num &#xB7; tfoot</code>
+        <div class="table-wrap"><table>
+          <caption>Contract ledger</caption>
+          <thead><tr><th>ID</th><th>Client</th><th>Status</th><th class="num">Payout</th></tr></thead>
+          <tbody>
+            <tr><td class="cd-mono">0417</td><td>Unnamed broker</td><td><span class="cd-tag cd-tag--success">Paid</span></td><td class="num">&#x20AC;$ 4,200</td></tr>
+            <tr><td class="cd-mono">0418</td><td>Hardware dealer</td><td><span class="cd-tag cd-tag--hazard">Pending</span></td><td class="num">&#x20AC;$ 1,150</td></tr>
+          </tbody>
+          <tfoot><tr><td colspan="3">Total</td><td class="num">&#x20AC;$ 5,350</td></tr></tfoot>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- ===== 10 Patterns ===== -->
+    <section class="section" id="patterns">
+      <div class="cd-section"><span class="cd-index"><b>10</b></span><h2 class="cd-section__title">Patterns</h2><span class="cd-section__rule"></span></div>
+      <p class="section__intro">How the parts fit together on a screen: markers for zones, numbered sections, panels with tabs, a card grid, and telemetry in the corner.</p>
+      <div class="spec">
+        <code class="cd-spec">Screen layout</code>
+        <div class="cd-surface-1" style="padding:24px;display:grid;gap:24px">
+          <div class="cd-row" style="gap:40px">
+            <div class="cd-marker"><span class="cd-marker__letter">A</span><span class="cd-marker__fine">Contracts in range. Payment on delivery.</span></div>
+            <div class="cd-marker"><span class="cd-marker__letter">B</span><span class="cd-marker__fine">Stash synced with local node.</span></div>
+          </div>
+          <div class="cd-section"><span class="cd-index"><b>1</b></span><h3 class="cd-section__title">Job board</h3><span class="cd-section__rule"></span><span class="cd-label">2 open</span></div>
+          <div class="grid-2" style="gap:20px">
+            <section class="cd-panel">
+              <span class="cd-panel__tab">Active gig</span>
+              <span class="cd-panel__serial" aria-hidden="true">JOB.0417</span>
+              <div class="cd-panel__body">Retrieve the package from level 4.</div>
+              <div class="cd-panel__foot"><span class="cd-btn-wrap"><button class="cd-btn cd-btn--sm" type="button">Accept</button></span><span class="cd-index"><b>2</b></span></div>
+            </section>
+            <section class="cd-panel">
+              <span class="cd-panel__tab cd-panel__tab--kitsch">Featured</span>
+              <span class="cd-panel__serial" aria-hidden="true">BD.2207</span>
+              <div class="cd-panel__body">New braindance drop.</div>
+              <div class="cd-panel__foot"><span class="cd-barcode" aria-hidden="true"></span><span class="cd-tag cd-tag--new">New</span></div>
+            </section>
+          </div>
+          <div class="cd-data" aria-hidden="true" style="justify-content:start"><span>NODE 0417-A<br>SUBNET 07</span><span><span class="cd-data__hi">0.46554</span><br>3.25604</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Versions ===== -->
+    <section class="section" id="versions">
+      <div class="cd-section"><span class="cd-index"><b>11</b></span><h2 class="cd-section__title">Versions</h2><span class="cd-section__rule"></span></div>
+      <p class="section__intro">Each major version lives in its own folder. Fixes and new elements go into the current folder in place, so every site linking to it updates within minutes. Anything that would break existing markup ships as a new folder instead.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Folder</th><th>Latest</th><th>Status</th><th>Stylesheet</th><th>Release notes</th></tr></thead>
+        <tbody>
+          <tr><td class="cd-mono">/cyber-deck/v1/</td><td class="cd-mono">1.1 &#xB7; 29 Nov 2026</td><td><span class="cd-tag cd-tag--success">Current</span></td><td class="cd-mono"><a href="v1/cyber-deck.css">cyber-deck/v1/cyber-deck.css</a></td><td><a href="v1/">v1 release notes</a></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <aside class="ai-note" aria-label="About how this was made">
+      <span class="cd-label">AI disclosure</span>
+      <p class="spec-note">AI was used in creating this stylesheet. cyber-deck was designed and directed by a person, with an AI model (Claude, by Anthropic) helping to write the CSS, the documentation and the examples. Examples are fictional.</p>
+    </aside>
+    <footer class="doc-foot">
+      <div class="cd-data" aria-hidden="true"><span>NODE 0417-A<br>SUBNET 07</span><span class="cd-binary">0101
+1011</span></div>
+      <span class="cd-label"><a href="../">style.rogues.nexus</a> &#xB7; cyber-deck.css v1.1 &#xB7; MIT licence</span>
+    </footer>
+  </main>
+
+  <div class="cd-ruler cd-ruler--right doc-rail" aria-hidden="true"></div>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+
+  /* ---- Code snippets: built from each live example before anything changes it ---- */
+  (function () {
+    function clean(node) {
+      [node].concat(Array.prototype.slice.call(node.querySelectorAll('*'))).forEach(function (el) {
+        if (!el.hasAttribute('class')) return;
+        var c = Array.prototype.filter.call(el.classList, function (n) { return n.indexOf('js-') !== 0 && n !== 'snip-skip'; });
+        if (c.length) el.setAttribute('class', c.join(' ')); else el.removeAttribute('class');
+      });
+      return node;
+    }
+    function dedent(html) {
+      var lines = html.replace(/\s+$/, '').split('\n');
+      if (lines.length < 2) return html;
+      var last = lines[lines.length - 1].match(/^\s*/)[0].length;
+      return lines.map(function (l, i) { return i === 0 ? l : l.slice(Math.min(last, l.match(/^\s*/)[0].length)); }).join('\n');
+    }
+    document.querySelectorAll('.spec').forEach(function (spec) {
+      var parts = [];
+      Array.prototype.forEach.call(spec.children, function (el) {
+        if (el.matches('code.cd-spec, .spec-note, .snip-skip, script')) return;
+        parts.push(el);
+      });
+      if (!parts.length) return;
+      var text = parts.map(function (el) { return dedent(clean(el.cloneNode(true)).outerHTML); }).join('\n');
+      var d = document.createElement('details'); d.className = 'snippet';
+      var s = document.createElement('summary'); s.textContent = 'Code';
+      var pre = document.createElement('pre'); var code = document.createElement('code'); code.textContent = text; pre.appendChild(code);
+      var copy = document.createElement('button'); copy.type = 'button'; copy.className = 'snippet__copy'; copy.textContent = 'Copy';
+      copy.addEventListener('click', function (e) {
+        e.preventDefault();
+        var ok = function () { copy.textContent = 'Copied'; setTimeout(function () { copy.textContent = 'Copy'; }, 1400); };
+        if (navigator.clipboard) navigator.clipboard.writeText(text).then(ok, function () { copy.textContent = 'Select and copy'; });
+      });
+      s.appendChild(copy); d.appendChild(s); d.appendChild(pre); spec.appendChild(d);
+    });
+  })();
+
+  /* ---- Warn loudly if cyber-deck.css didn't load ---- */
+  if (!getComputedStyle(root).getPropertyValue('--cd-loaded').trim()) {
+    var warn = document.createElement('div');
+    warn.setAttribute('role', 'alert');
+    warn.className = 'cut-warning';
+    warn.textContent = getComputedStyle(root).getPropertyValue('--bg').trim()
+      ? 'cyber-deck.css only partly loaded: the file looks cut short. Download it again.'
+      : 'cyber-deck.css did not load. Check the link in the page head.';
+    document.body.insertBefore(warn, document.body.firstChild);
+  }
+
+  /* ---- Colour tokens: live values for the current theme ---- */
+  var TOKENS = ['bg', 'surface-100', 'surface-200', 'surface-300', 'ink', 'ink-muted', 'primary', 'primary-wash', 'on-primary', 'danger', 'line', 'accent', 'hazard', 'success'];
+  var grid = document.getElementById('token-grid');
+  grid.innerHTML = TOKENS.map(function (t) {
+    return '<div class="token"><div class="token__chip" style="background:var(--' + t + ')"></div><code>--' + t + '</code><span class="token__val" data-token="--' + t + '"></span></div>';
+  }).join('');
+  function refresh() {
+    var cs = getComputedStyle(root);
+    grid.querySelectorAll('[data-token]').forEach(function (el) { el.textContent = cs.getPropertyValue(el.dataset.token).trim().toUpperCase(); });
+  }
+  refresh();
+
+  /* ---- Theme ---- */
+  var themeBtns = Array.prototype.slice.call(document.querySelectorAll('[data-set-theme]'));
+  function setTheme(t) {
+    root.dataset.theme = t;
+    themeBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.setTheme === t ? 'true' : 'false'); });
+    refresh();
+  }
+  themeBtns.forEach(function (b) { b.addEventListener('click', function () { setTheme(b.dataset.setTheme); }); });
+
+  /* ---- Tabs and cards ---- */
+  document.querySelectorAll('.js-tabs').forEach(function (list) {
+    list.addEventListener('click', function (e) {
+      var tab = e.target.closest('.cd-tab'); if (!tab) return;
+      list.querySelectorAll('.cd-tab').forEach(function (t) { t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+    });
+  });
+  document.querySelectorAll('.js-cards').forEach(function (set) {
+    set.addEventListener('click', function (e) {
+      var card = e.target.closest('.cd-card'); if (!card) return;
+      set.querySelectorAll('.cd-bracket').forEach(function (b) {
+        var on = b.contains(card); b.classList.toggle('is-selected', on); b.firstElementChild.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    });
+  });
+
+  /* ---- Dialog ---- */
+  var dlg = document.getElementById('demo-dialog');
+  document.querySelectorAll('.js-open-dialog').forEach(function (b) { b.addEventListener('click', function () { dlg.showModal(); }); });
+
+  /* ---- Site nav: highlight the section in view ---- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('#site-nav a'));
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var navObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var a = byId[en.target.id]; if (!a) return;
+        links.forEach(function (l) { if (l === a) l.setAttribute('aria-current', 'page'); else l.removeAttribute('aria-current'); });
+        var list = a.parentNode.parentNode;
+        if (a.offsetLeft < list.scrollLeft || a.offsetLeft + a.offsetWidth > list.scrollLeft + list.clientWidth) list.scrollLeft = a.offsetLeft - 16;
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    Object.keys(byId).forEach(function (id) { var el = document.getElementById(id); if (el) navObserver.observe(el); });
+  }
+})();
+</script>
 </body>
 </html>
