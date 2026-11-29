@@ -1,50 +1,90 @@
-# Anti-Gravity
+# style.rogues.nexus
 
-A neo-cyberpunk stylesheet, and its documentation, served at **https://style.rogues.nexus/**.
+Neo-cyberpunk stylesheets for websites, dashboards and small tools, served at **https://style.rogues.nexus/**. Each style is one CSS file: link it, add one class, and plain HTML picks up the look. No framework, no build step, no JavaScript required.
 
-This repo is the master copy of `anti-gravity.css`. Every other copy is derived from it.
+## The styles
+
+| Style | Look | Stylesheet | Docs |
+| --- | --- | --- | --- |
+| **Anti-Gravity** v2.4 | Wide display type, chamfered plates, one swappable highlight colour. Dark and light themes. | `/anti-gravity/v2/anti-gravity.css` | [Docs](https://style.rogues.nexus/anti-gravity/), [README](anti-gravity/README.md) |
+| **cyber-deck** v1.0 | Neo-militarist red line-frames on warm black, cut corners, header tabs, rulers and serials. Night and Hazard themes. | `/cyber-deck/v1/cyber-deck.css` | [Template page](https://style.rogues.nexus/cyber-deck/v1/), [README](cyber-deck/README.md) |
+
+Anti-Gravity also has an [Obsidian theme](obsidian/README.md).
+
+## Using a style
+
+1. **Link the stylesheet** in your page's `<head>`. Link the hosted file to get fixes automatically, or download it and keep a local copy.
+2. **Opt the page in** with the style's root class. Plain headings, text, tables and forms inside it pick up the look.
+3. **Pick a theme** with `data-theme` on `<html>`, then use the style's prefixed classes for components.
+
+**Anti-Gravity**
 
 ```html
 <link rel="stylesheet" href="https://style.rogues.nexus/anti-gravity/v2/anti-gravity.css">
+<html data-theme="dark" data-accent="signal">
+<body class="ag">
+```
+
+**cyber-deck**
+
+```html
+<link rel="stylesheet" href="https://style.rogues.nexus/cyber-deck/v1/cyber-deck.css">
+<html class="cd" data-theme="night">
+```
+
+| | Anti-Gravity | cyber-deck |
+| --- | --- | --- |
+| Root class | `ag` on `<body>` | `cd` on `<html>` or `<body>` |
+| Themes | `dark`, `light`, or none to follow the device | `night` (default), `hazard` |
+| Highlight | `data-accent`: signal, neon, jensen, 2077, hack, gibson | Fixed: red, with cyan for focus and data |
+| Class prefix | `ag-` | `cd-` |
+| Load check | `--ag-loaded: 1` | `--cd-loaded: 1` |
+
+Use one style per page. Both set `data-theme` on `<html>` with different values, and they aren't designed to be mixed.
+
+### Versions and updates
+
+Every address carries a major version (`/anti-gravity/v2/`, `/cyber-deck/v1/`). Fixes and additions land in that file, and linked sites pick them up within about 10 minutes (GitHub Pages' cache). A breaking change gets a new folder and the old one stays where it is. Each style's README and release notes say what changed.
+
+### Catching a cut-off download
+
+Each stylesheet's last line sets a marker on `:root`. If it's missing, the file didn't load in full:
+
+```js
+const css = getComputedStyle(document.documentElement);
+if (css.getPropertyValue('--cd-loaded').trim() !== '1') { /* reload, or use a local copy */ }
 ```
 
 ## Layout
 
 ```
 /
-  index.html            Docs: getting started and every element, with live examples and code
-  CNAME                 style.rogues.nexus
-  LICENSE               MIT
-  .nojekyll             Serve files as-is (no Jekyll processing)
-  anti-gravity/         One folder per style; more styles can sit beside this one
-    v2/
-      anti-gravity.css  The stylesheet
-      index.html        Release notes for v2: new, changed, deprecated, migration
-  cyber-deck/           cyber-deck: a second style (neo-militarist, red line-frames, cut corners)
-    index.html          Redirects to the current version
-    v1/
-      cyber-deck.css    The stylesheet
-      index.html        Template page: every element and component, live
-  obsidian/             Anti-Gravity theme for Obsidian
-  v2/                   LEGACY: old address, kept while sites move over
-    anti-gravity.css    Shim that @imports anti-gravity/v2/anti-gravity.css
-    index.html          Redirects to anti-gravity/v2/
+  index.html        Front page: an overview of every style and how to use it
+  README.md         This file
+  CNAME             style.rogues.nexus
+  LICENSE           MIT
+  .nojekyll         Serve files as-is (no Jekyll processing)
+  anti-gravity/     Anti-Gravity: docs, v2 stylesheet and release notes (see its README)
+  cyber-deck/       cyber-deck: v1 stylesheet and template page (see its README)
+  obsidian/         Anti-Gravity theme for Obsidian
+  v2/               LEGACY Anti-Gravity address, forwards to anti-gravity/v2/
 ```
 
-## cyber-deck
+One folder per style, one subfolder per major version. Style-specific details (releasing, syncing copies, legacy addresses) live in each style's README.
 
-A second style, hosted beside Anti-Gravity and following the same rules (pure ASCII, a last-line load marker, no games, brands or other sites named in comments).
+## Rules for every stylesheet
 
-```html
-<link rel="stylesheet" href="https://style.rogues.nexus/cyber-deck/v1/cyber-deck.css">
-<html class="cd" data-theme="night">   <!-- or data-theme="hazard" -->
-```
+- Keep the file **pure ASCII**. Write any other character as a CSS escape (`"\25B8 "`), and in HTML as an entity (`&#x25B8;`).
+- The last line sets a load marker, `:root { --<prefix>-loaded: 1; }`. Pages use it to detect a cut-off download. Keep it last.
+- Comments describe the style as neo-cyberpunk and name no games, brands or other sites.
+- Public pages carry the AI disclosure (below) and use generic, fictional examples.
 
-Its classes use the `cd-` prefix and its last line is `:root { --cd-loaded: 1; }`. The master copy of its tokens and components is the cyber-deck design system on Claude; `cyber-deck/v1/cyber-deck.css` here is built from it, so make changes there first, then bring the rebuilt file in as a pull request.
+## Adding a style
 
-## Legacy `/v2/` address
-
-Sites first linked to `https://style.rogues.nexus/v2/anti-gravity.css`. That file is now a one-line shim that `@import`s `anti-gravity/v2/anti-gravity.css`, so those sites keep working and keep getting fixes. Never edit the shim. Once every site links to `/anti-gravity/v2/`, delete the root `v2/` folder and its row in the Versions table.
+1. Create `<name>/v1/` with `<name>.css` and an `index.html` that shows every element.
+2. Add `<name>/README.md` (how to use it, how to release it) and `<name>/index.html` that forwards to `v1/`.
+3. Add a card for it to the front page (`/index.html`) and a row to the tables above.
+4. Commit to a branch, open a pull request, check the pages, then merge.
 
 ## Setting up hosting (once)
 
@@ -55,35 +95,6 @@ Sites first linked to `https://style.rogues.nexus/v2/anti-gravity.css`. That fil
    - Type `CNAME`, host `style`, answer `geekujin.github.io`
 5. Once the DNS check passes, tick **Enforce HTTPS**.
 
-GitHub Pages caches files for about 10 minutes, so sites pick up a new release within that time.
-
-## Releasing a change
-
-**Non-breaking** (fixes, new elements, new variables, new highlights):
-
-1. Edit `anti-gravity/v2/anti-gravity.css` and bump the version in its header comment (`v2.3` > `v2.4`).
-2. Add a section to the top of `anti-gravity/v2/index.html` with tagged entries (New, Changed, Deprecated).
-3. Update the version in the footer of both pages and in the Versions table in `index.html`.
-4. If the change adds an element, add a `.spec` block for it to `index.html`. Code snippets are generated from the live example automatically.
-5. Commit to a branch, open a pull request, check the result, then merge.
-6. Sync the copies (see below).
-
-**Breaking** (renamed or removed classes, changed markup, removed deprecated aliases):
-
-1. Copy `anti-gravity/v2/` to `anti-gravity/v3/` and make the changes there. Leave `anti-gravity/v2/` alone apart from critical fixes.
-2. Write `anti-gravity/v3/index.html` with the breaking changes and a migration table.
-3. Point `index.html` at `anti-gravity/v3/anti-gravity.css`, add v3 to the Versions table and mark v2 as Maintained.
-
-## Keeping copies in sync
-
-The CSS also lives outside this repo. Always copy **from** this repo, never into it:
-
-1. `anti-gravity/v2/anti-gravity.css` here is the source. Edit only this file.
-2. The Anti-Gravity Design System on Claude: replace `components/bundle.css` with the new file and note the version.
-3. Any project that keeps a local copy instead of linking to the hosted file: replace its copy.
-
-If a change was made somewhere else first (for example, in the design system), bring it into this repo as a pull request, then sync outwards again.
-
 ## Protecting `main`
 
 A push to `main` reaches every linked site within about 10 minutes, so:
@@ -91,15 +102,9 @@ A push to `main` reaches every linked site within about 10 minutes, so:
 - Settings > Branches > add a rule for `main`: **Require a pull request before merging**, and block force pushes.
 - Optionally require signed commits. Merges made with GitHub's merge button are signed by GitHub.
 
-## Rules for the stylesheet
-
-- Keep the file **pure ASCII**. Write any other character as a CSS escape (`"\25B8 "`), and in HTML as an entity (`&#x25B8;`).
-- The last line must stay `:root { --ag-loaded: 1; }`. Pages use it to detect a cut-off download.
-- Comments describe the style as neo-cyberpunk and name no games, brands or other sites.
-
 ## AI disclosure
 
-AI was used in creating this stylesheet. Anti-Gravity was designed and directed by a person, with an AI model (Claude, by Anthropic) helping to write the CSS, the documentation and the examples.
+AI was used in creating these stylesheets. Each style was designed and directed by a person, with an AI model (Claude, by Anthropic) helping to write the CSS, the documentation and the examples.
 
 ## Licence
 
