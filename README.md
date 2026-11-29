@@ -7,7 +7,7 @@ Neo-cyberpunk stylesheets for websites, dashboards and small tools, served at **
 | Style | Look | Stylesheet | Docs |
 | --- | --- | --- | --- |
 | **Anti-Gravity** v2.4 | Wide display type, chamfered plates, one swappable highlight colour. Dark and light themes. | `/anti-gravity/v2/anti-gravity.css` | [Docs](https://style.rogues.nexus/anti-gravity/), [README](anti-gravity/README.md) |
-| **cyber-deck** v1.0 | Neo-militarist red line-frames on warm black, cut corners, header tabs, rulers and serials. Night and Hazard themes. | `/cyber-deck/v1/cyber-deck.css` | [Template page](https://style.rogues.nexus/cyber-deck/v1/), [README](cyber-deck/README.md) |
+| **cyber-deck** v1.1 | Neo-militarist red line-frames, cut corners, header tabs, rulers and serials. Night, Hazard and Signal themes. | `/cyber-deck/v1/cyber-deck.css` | [Docs](https://style.rogues.nexus/cyber-deck/), [README](cyber-deck/README.md) |
 
 Anti-Gravity also has an [Obsidian theme](obsidian/README.md).
 
@@ -35,7 +35,7 @@ Anti-Gravity also has an [Obsidian theme](obsidian/README.md).
 | | Anti-Gravity | cyber-deck |
 | --- | --- | --- |
 | Root class | `ag` on `<body>` | `cd` on `<html>` or `<body>` |
-| Themes | `dark`, `light`, or none to follow the device | `night` (default), `hazard` |
+| Themes | `dark`, `light`, or none to follow the device | `night` (default), `hazard`, `signal` |
 | Highlight | `data-accent`: signal, neon, jensen, 2077, hack, gibson | Fixed: red, with cyan for focus and data |
 | Class prefix | `ag-` | `cd-` |
 | Load check | `--ag-loaded: 1` | `--cd-loaded: 1` |
@@ -65,7 +65,7 @@ if (css.getPropertyValue('--cd-loaded').trim() !== '1') { /* reload, or use a lo
   LICENSE           MIT
   .nojekyll         Serve files as-is (no Jekyll processing)
   anti-gravity/     Anti-Gravity: docs, v2 stylesheet and release notes (see its README)
-  cyber-deck/       cyber-deck: v1 stylesheet and template page (see its README)
+  cyber-deck/       cyber-deck: docs, v1 stylesheet and release notes (see its README)
   obsidian/         Anti-Gravity theme for Obsidian
   v2/               LEGACY Anti-Gravity address, forwards to anti-gravity/v2/
 ```
