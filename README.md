@@ -20,11 +20,27 @@ This repo is the master copy of `anti-gravity.css`. Every other copy is derived 
     v2/
       anti-gravity.css  The stylesheet
       index.html        Release notes for v2: new, changed, deprecated, migration
+  cyber-deck/           cyber-deck: a second style (neo-militarist, red line-frames, cut corners)
+    index.html          Redirects to the current version
+    v1/
+      cyber-deck.css    The stylesheet
+      index.html        Template page: every element and component, live
   obsidian/             Anti-Gravity theme for Obsidian
   v2/                   LEGACY: old address, kept while sites move over
     anti-gravity.css    Shim that @imports anti-gravity/v2/anti-gravity.css
     index.html          Redirects to anti-gravity/v2/
 ```
+
+## cyber-deck
+
+A second style, hosted beside Anti-Gravity and following the same rules (pure ASCII, a last-line load marker, no games, brands or other sites named in comments).
+
+```html
+<link rel="stylesheet" href="https://style.rogues.nexus/cyber-deck/v1/cyber-deck.css">
+<html class="cd" data-theme="night">   <!-- or data-theme="hazard" -->
+```
+
+Its classes use the `cd-` prefix and its last line is `:root { --cd-loaded: 1; }`. The master copy of its tokens and components is the cyber-deck design system on Claude; `cyber-deck/v1/cyber-deck.css` here is built from it, so make changes there first, then bring the rebuilt file in as a pull request.
 
 ## Legacy `/v2/` address
 
