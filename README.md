@@ -40,7 +40,7 @@ Anti-Gravity also has an [Obsidian theme](obsidian/README.md).
 | Class prefix | `ag-` | `cd-` |
 | Load check | `--ag-loaded: 1` | `--cd-loaded: 1` |
 
-Use one style per page. Both set `data-theme` on `<html>` with different values, and they aren't designed to be mixed.
+Use one style per page. Styles set `data-theme` on `<html>` with their own values, and they aren't designed to be mixed.
 
 ### Versions and updates
 

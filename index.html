@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>style.rogues.nexus</title>
-<meta name="description" content="Two neo-cyberpunk stylesheets, Anti-Gravity and cyber-deck. One file each, no framework, no build step.">
+<meta name="description" content="Neo-cyberpunk stylesheets for websites, dashboards and small tools. One file per style, no framework, no build step.">
 <script>
   /* The Anti-Gravity docs used to live on this page. Send old deep links on. */
   (function () {
@@ -52,6 +52,7 @@
   .top a { color: var(--muted); text-decoration: none; }
   .top a:hover { color: var(--ink); }
   .top nav { display: flex; flex-wrap: wrap; gap: 20px; }
+  @media (max-width: 520px) { .top { flex-direction: column; align-items: flex-start; gap: 10px; } .top nav { gap: 16px; } }
   .hero h1 { margin: 0 0 16px; font-size: clamp(40px, 7vw, 76px); line-height: 0.95; font-weight: 700; letter-spacing: 0.01em; text-transform: uppercase; text-wrap: balance; }
   .hero h1 span { color: var(--ag); }
   .hero p { margin: 0; max-width: 62ch; font-size: 20px; line-height: 1.5; color: var(--ink); }
@@ -113,7 +114,7 @@
   </header>
 
   <section class="band hero">
-    <h1>Two stylesheets. <span>Zero frameworks.</span></h1>
+    <h1>One file per style. <span>Zero frameworks.</span></h1>
     <p>Neo-cyberpunk styles for websites, dashboards and small tools. Each is one CSS file: link it, add one class, and plain HTML picks up the look. Components and themes do the rest. No build step, no JavaScript required.</p>
   </section>
 
@@ -189,7 +190,7 @@
 
     <div class="scroll" style="margin-top:40px">
       <table>
-        <caption class="sr-only" style="position:absolute;left:-9999px">How the two styles differ</caption>
+        <caption class="sr-only" style="position:absolute;left:-9999px">How the styles differ</caption>
         <thead><tr><th scope="col"></th><th scope="col">Anti-Gravity</th><th scope="col">cyber-deck</th></tr></thead>
         <tbody>
           <tr><th scope="row">Stylesheet</th><td><code>/anti-gravity/v2/anti-gravity.css</code></td><td><code>/cyber-deck/v1/cyber-deck.css</code></td></tr>
@@ -226,7 +227,7 @@ if (css.getPropertyValue('--cd-loaded').trim() !== '1') {
   </section>
 
   <footer>
-    <p>AI was used in creating these stylesheets. Both were designed and directed by a person, with an AI model (Claude, by Anthropic) helping to write the CSS, the documentation and the examples.</p>
+    <p>AI was used in creating these stylesheets. Each was designed and directed by a person, with an AI model (Claude, by Anthropic) helping to write the CSS, the documentation and the examples.</p>
     <p>MIT licence. Source on <a href="https://github.com/Geekujin/anti-gravity">GitHub</a>.</p>
   </footer>
 </div>
