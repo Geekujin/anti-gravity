@@ -1,280 +1,71 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" class="cd" data-theme="night">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>cyber-deck &#x2014; template</title>
+<title>cyber-deck v1 release notes</title>
+<meta name="description" content="What's new and changed in cyber-deck v1.">
 <link rel="stylesheet" href="cyber-deck.css">
 <style>
-  /* Template layout only &#x2014; not part of cyber-deck */
+  /* Page-only helpers. Not part of cyber-deck.css. */
   body { margin: 0; }
-  .tpl-shell { display: grid; grid-template-columns: 16px 1fr 16px; gap: 16px; padding: 0 16px; }
-  .tpl-rail { position: sticky; top: 0; height: 100vh; }
-  .tpl-main { padding: 48px 0 96px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 64px; min-width: 0; }
-  .tpl-hero { position: relative; padding: 48px 32px 40px; }
-  .tpl-swatch { display: grid; gap: 4px; }
-  .tpl-swatch i { display: block; height: 56px; border: 1px solid var(--line); }
-  .tpl-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 24px; align-items: start; }
-  .tpl-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; }
-  .tpl-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
-  @media (max-width: 720px) { .tpl-shell { grid-template-columns: minmax(0, 1fr); } .tpl-hero { padding: 32px 20px; } .tpl-rail { display: none; } }
+  .notes { width: min(860px, 100% - 32px); margin-inline: auto; padding: 40px 0 96px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; }
+  .release { display: grid; gap: 18px; }
+  .release__meta { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+  .entry { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .entry p { margin: 0; }
+  .entry .cd-tag { justify-self: start; }
+  @media (max-width: 560px) { .entry { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
+  .notes-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 24px; border-top: 1px solid var(--line); }
 </style>
 </head>
 <body>
 
 <nav class="cd-nav" aria-label="Main">
-  <a class="cd-nav__brand" href="#top">cyber-deck</a>
+  <a class="cd-nav__brand" href="../">cyber-deck</a>
   <ul class="cd-nav__links">
-    <li><a class="cd-nav__link" href="#type" aria-current="page">Type</a></li>
-    <li><a class="cd-nav__link" href="#frames">Frames</a></li>
-    <li><a class="cd-nav__link" href="#controls">Controls</a></li>
-    <li><a class="cd-nav__link" href="#data">Data</a></li>
+    <li><a class="cd-nav__link" href="../">Docs</a></li>
+    <li><a class="cd-nav__link" href="../#versions">Versions</a></li>
+    <li><a class="cd-nav__link" href="./" aria-current="page">v1 notes</a></li>
   </ul>
-  <span class="cd-nav__status">
-    <i class="cd-dot"></i><span class="cd-label">Uplink // stable</span>
-    <span class="cd-btn-wrap"><button class="cd-btn cd-btn--ghost cd-btn--sm" id="theme-toggle" aria-pressed="false">Hazard</button></span>
-  </span>
 </nav>
 
-<div class="tpl-shell" id="top">
-  <div class="cd-ruler tpl-rail" aria-hidden="true"></div>
+<main class="notes">
+  <header>
+    <span class="cd-label">Release notes</span>
+    <h1>cyber-deck v1</h1>
+    <p>Everything new and changed in the <code>/cyber-deck/v1/</code> stylesheet. Every v1 release is backwards compatible: link the file once and fixes arrive on their own.</p>
+<pre data-label="Link it"><code>&lt;link rel="stylesheet" href="https://style.rogues.nexus/cyber-deck/v1/cyber-deck.css"&gt;</code></pre>
+  </header>
 
-  <main class="tpl-main">
+  <section class="release" id="v1.1">
+    <div class="cd-section"><span class="cd-index"><b>1.1</b></span><h2 class="cd-section__title">Signal theme</h2><span class="cd-section__rule"></span></div>
+    <div class="release__meta"><span class="cd-label">29 Nov 2026</span><span class="cd-tag cd-tag--success">Current</span></div>
+    <div>
+      <div class="entry"><span class="cd-tag cd-tag--new">New</span><p><code>data-theme="signal"</code>: Signal red (<code>#FF2A3D</code>, the same red as Anti-Gravity's default) on a neutral void black. Components look as they do in Night.</p></div>
+      <div class="entry"><span class="cd-tag cd-tag--accent">Changed</span><p>The docs moved to <a href="../">/cyber-deck/</a>, and this address now holds the release notes.</p></div>
+      <div class="entry"><span class="cd-tag cd-tag--success">Fixed</span><p>Long section titles wrap on narrow screens instead of widening the page.</p></div>
+      <div class="entry"><span class="cd-tag cd-tag--success">Fixed</span><p>The nav bar's wordmark no longer breaks across two lines.</p></div>
+    </div>
+  </section>
 
-    <!-- HERO -->
-    <header class="tpl-hero cd-scan cd-surface-1">
-      <div class="cd-row" style="gap:40px;margin-bottom:32px">
-        <div class="cd-marker"><span class="cd-marker__letter">A</span><span class="cd-marker__fine">Stylesheet v1.0. One file, no build step.</span></div>
-        <div class="cd-marker"><span class="cd-marker__letter">B</span><span class="cd-marker__fine">Two themes. Night by default, Hazard on demand.</span></div>
-        <div class="cd-marker"><span class="cd-marker__letter">C</span><span class="cd-marker__fine">Decoration is aria-hidden. Data is not.</span></div>
-      </div>
-      <h1 class="cd-glitch">cyber-deck</h1>
-      <p style="font-size:20px;line-height:28px">Substance over style, then a little style. Red line-frames, cut corners and hanging tabs for interfaces that look like they were issued, not designed.</p>
-      <div class="cd-row">
-        <span class="cd-btn-wrap"><a class="cd-btn" href="#frames" style="text-decoration:none">Jack in</a></span>
-        <span class="cd-btn-wrap"><a class="cd-btn cd-btn--ghost" href="#controls" style="text-decoration:none">Read the manual</a></span>
-        <span class="cd-tag cd-tag--new">New</span>
-      </div>
-      <pre data-label="Use it" style="margin:32px 0 0"><code>&lt;link rel="stylesheet" href="https://style.rogues.nexus/cyber-deck/v1/cyber-deck.css"&gt;
-&lt;html class="cd" data-theme="night"&gt;   &lt;!-- or data-theme="hazard" --&gt;</code></pre>
-    </header>
+  <section class="release" id="v1.0">
+    <div class="cd-section"><span class="cd-index"><b>1.0</b></span><h2 class="cd-section__title">First release</h2><span class="cd-section__rule"></span></div>
+    <div class="release__meta"><span class="cd-label">29 Nov 2026</span></div>
+    <div>
+      <div class="entry"><span class="cd-tag cd-tag--new">New</span><p>Night (red on warm black) and Hazard (black on warning yellow) themes, with a <code>danger</code> colour that stays red in Hazard.</p></div>
+      <div class="entry"><span class="cd-tag cd-tag--new">New</span><p>Plain HTML styled inside a <code>.cd</code> root: headings, text, lists, quotes, code, tables, every form control, <code>progress</code>, <code>meter</code>, <code>details</code> and <code>dialog</code>.</p></div>
+      <div class="entry"><span class="cd-tag cd-tag--new">New</span><p>Components: panel (header tab, edge bar, serial, foot), section header and index badge, card with selection brackets, button, tag, field, meter, alert, tabs, readout and nav bar.</p></div>
+      <div class="entry"><span class="cd-tag cd-tag--new">New</span><p>Decoration: rulers, lettered markers, data blocks, barcodes, binary columns, glitch and scanlines.</p></div>
+      <div class="entry"><span class="cd-tag cd-tag--new">New</span><p>A load marker, <code>:root { --cd-loaded: 1; }</code>, on the last line.</p></div>
+    </div>
+  </section>
 
-    <!-- TYPE -->
-    <section id="type" class="cd-stack cd-stack--lg">
-      <div class="cd-section"><span class="cd-index"><b>1</b></span><h3 class="cd-section__title">Type &amp; text</h3><span class="cd-section__rule"></span><span class="cd-label">Chakra Petch // Rajdhani // Share Tech Mono</span></div>
-      <div class="tpl-two">
-        <div>
-          <h1>Heading 1</h1>
-          <h2>Heading 2</h2>
-          <h3>Heading 3</h3>
-          <h4>Heading 4</h4>
-          <h5>Heading 5</h5>
-          <h6>Heading 6</h6>
-        </div>
-        <div>
-          <p>Body copy runs in Rajdhani at 17px. It has <strong>strong</strong>, <em>emphasis</em>, <a href="#type">links in coolant cyan</a>, <code>inline code</code>, <kbd>Ctrl</kbd>+<kbd>K</kbd>, <mark>highlighted text</mark>, <del>retracted claims</del> and <ins>corrections</ins>. <abbr title="Intrusion Countermeasures Electronics">ICE</abbr> gets a dotted underline. <small>Small print says what the large print didn't.</small></p>
-          <blockquote>
-            <p>Every system is secure until somebody bothers to look.</p>
-            <footer>Field notes, page 12</footer>
-          </blockquote>
-          <div class="tpl-two" style="gap:16px">
-            <ul><li>Square bullets, rotated</li><li>One idea per line</li><li>No more than seven</li></ul>
-            <ol><li>Numbered in mono</li><li>Leading zeros</li><li>Because it's a manual</li></ol>
-          </div>
-          <dl><dt>Handle</dt><dd>Ghost-in-residence</dd><dt>Clearance</dt><dd>T2</dd><dt>Status</dt><dd>Unbothered</dd></dl>
-        </div>
-      </div>
-      <hr>
-      <div class="tpl-two">
-        <pre data-label="config.yaml"><code>uplink:
-  host: node-0417.local
-  retries: 3       # then give up gracefully
-  ice: true        # never false</code></pre>
-        <div class="cd-grid" style="grid-template-columns:repeat(4,1fr);gap:8px">
-          <div class="tpl-swatch"><i style="background:var(--bg)"></i><span class="cd-label">bg</span></div>
-          <div class="tpl-swatch"><i style="background:var(--surface-100)"></i><span class="cd-label">surface-100</span></div>
-          <div class="tpl-swatch"><i style="background:var(--surface-200)"></i><span class="cd-label">surface-200</span></div>
-          <div class="tpl-swatch"><i style="background:var(--surface-300)"></i><span class="cd-label">surface-300</span></div>
-          <div class="tpl-swatch"><i style="background:var(--primary)"></i><span class="cd-label">primary</span></div>
-          <div class="tpl-swatch"><i style="background:var(--accent)"></i><span class="cd-label">accent</span></div>
-          <div class="tpl-swatch"><i style="background:var(--hazard)"></i><span class="cd-label">hazard</span></div>
-          <div class="tpl-swatch"><i style="background:var(--success)"></i><span class="cd-label">success</span></div>
-        </div>
-      </div>
-    </section>
+  <footer class="notes-foot">
+    <span class="cd-label"><a href="../">Back to docs</a></span>
+    <span class="cd-label">cyber-deck.css v1.1 &#xB7; MIT licence</span>
+  </footer>
+</main>
 
-    <!-- FRAMES -->
-    <section id="frames" class="cd-stack cd-stack--lg">
-      <div class="cd-section"><span class="cd-index"><b>2</b></span><h3 class="cd-section__title">Frames</h3><span class="cd-section__rule"></span></div>
-      <div class="cd-grid">
-        <section class="cd-panel">
-          <span class="cd-panel__tab">Active gig</span>
-          <span class="cd-panel__serial" aria-hidden="true">JOB.0417</span>
-          <div class="cd-panel__body">Retrieve the package from level 4. The client says it is quiet. Clients always say it is quiet.</div>
-          <div class="cd-panel__foot"><span class="cd-label">// Payout &#x20AC;$ 4,200</span><span class="cd-index"><b>1</b></span></div>
-        </section>
-        <section class="cd-panel cd-panel--live">
-          <span class="cd-panel__tab">Breach</span>
-          <span class="cd-panel__serial" aria-hidden="true">SUB.07</span>
-          <div class="cd-panel__body"><strong class="cd-text-primary cd-display">Trace running</strong><br>Unknown daemon on subnet 7. Finish quickly or don't finish.</div>
-        </section>
-        <section class="cd-panel">
-          <span class="cd-panel__tab cd-panel__tab--kitsch">Featured</span>
-          <span class="cd-panel__serial" aria-hidden="true">BD.2207</span>
-          <div class="cd-panel__body">Premium recording, limited run. Feelings sold separately.</div>
-          <div class="cd-panel__foot"><span class="cd-barcode" aria-hidden="true"></span><span class="cd-tag cd-tag--new">New</span></div>
-        </section>
-      </div>
-
-      <div class="cd-tabs" role="tablist" aria-label="Stash">
-        <button class="cd-tab" role="tab" aria-selected="true">Inventory</button>
-        <button class="cd-tab" role="tab" aria-selected="false">Implants</button>
-        <button class="cd-tab" role="tab" aria-selected="false">Journal</button>
-        <button class="cd-tab" role="tab" aria-selected="false">Messages</button>
-      </div>
-      <div class="tpl-cards" id="cards">
-        <div class="cd-bracket"><button class="cd-card" aria-pressed="false"><span class="cd-card__top"><span class="cd-label">// Shard</span></span><span class="cd-card__value">24</span><span class="cd-label">Data</span></button></div>
-        <div class="cd-bracket is-selected"><button class="cd-card" aria-pressed="true"><span class="cd-card__top"><span class="cd-label cd-label--primary">// Deck</span><span class="cd-tag cd-tag--new">New</span></span><span class="cd-card__value">Mk.4</span><span class="cd-label">Cyberdeck</span></button></div>
-        <div class="cd-bracket"><button class="cd-card" aria-pressed="false"><span class="cd-card__top"><span class="cd-label">// Optic</span></span><span class="cd-card__value">3</span><span class="cd-label">Implant</span></button></div>
-        <div class="cd-bracket"><button class="cd-card" aria-pressed="false"><span class="cd-card__top"><span class="cd-label">// Coin</span></span><span class="cd-card__value">40.5K</span><span class="cd-label">Balance</span></button></div>
-        <div class="cd-bracket"><button class="cd-card" aria-pressed="false"><span class="cd-card__top"><span class="cd-label">// Key</span></span><span class="cd-card__value">T2</span><span class="cd-label">Access</span></button></div>
-      </div>
-
-      <div class="cd-stack">
-        <div class="cd-alert" role="alert"><p class="cd-alert__title">Trace detected</p><p class="cd-alert__text">Something is reading your packets back. Disconnect or finish quickly.</p></div>
-        <div class="cd-alert cd-alert--hazard"><p class="cd-alert__title">Unverified client</p><p class="cd-alert__text">No reputation on file. Payment in escrow only.</p></div>
-        <div class="cd-alert cd-alert--info"><p class="cd-alert__title">Scan complete</p><p class="cd-alert__text">3 devices, 1 camera, 0 friends.</p></div>
-        <div class="cd-alert cd-alert--success"><p class="cd-alert__title">Transfer cleared</p><p class="cd-alert__text">Funds landed. Nobody asked where from.</p></div>
-      </div>
-    </section>
-
-    <!-- CONTROLS -->
-    <section id="controls" class="cd-stack cd-stack--lg">
-      <div class="cd-section"><span class="cd-index"><b>3</b></span><h3 class="cd-section__title">Controls</h3><span class="cd-section__rule"></span></div>
-      <div class="cd-row">
-        <span class="cd-btn-wrap"><button class="cd-btn">Accept</button></span>
-        <span class="cd-btn-wrap"><button class="cd-btn cd-btn--ghost">Decline</button></span>
-        <span class="cd-btn-wrap"><button class="cd-btn cd-btn--accent">Scan</button></span>
-        <span class="cd-btn-wrap"><button class="cd-btn cd-btn--sm">Track</button></span>
-        <span class="cd-btn-wrap"><button class="cd-btn" disabled>Locked</button></span>
-        <button>Plain button</button>
-        <span class="cd-tag">Wanted</span><span class="cd-tag cd-tag--solid">Priority</span><span class="cd-tag cd-tag--accent">Scanned</span><span class="cd-tag cd-tag--success">Online</span><span class="cd-tag cd-tag--hazard">Caution</span>
-      </div>
-      <form class="tpl-two" onsubmit="event.preventDefault()">
-        <fieldset>
-          <legend>Identity</legend>
-          <div class="cd-stack">
-            <div><label for="f-handle">Handle</label><input id="f-handle" placeholder="enter alias"></div>
-            <div><label for="f-mail">Contact</label><input id="f-mail" type="email" placeholder="burner@relay.local"></div>
-            <div><label for="f-tier">Clearance</label><select id="f-tier"><option>T1 &#x2014; Street</option><option selected>T2 &#x2014; Contractor</option><option>T3 &#x2014; Corporate</option></select></div>
-            <div><label for="f-note">Notes</label><textarea id="f-note" placeholder="Anything the fixer should know. Keep it short."></textarea></div>
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend>Loadout</legend>
-          <div class="cd-stack">
-            <div><input type="checkbox" id="c1" checked><label for="c1">Encrypt uplink</label></div>
-            <div><input type="checkbox" id="c2"><label for="c2">Share location</label></div>
-            <div><input type="radio" name="r" id="r1" checked><label for="r1">Quiet approach</label></div>
-            <div><input type="radio" name="r" id="r2"><label for="r2">Loud approach</label></div>
-            <div><label for="f-range">Signal strength</label><input id="f-range" type="range" value="64"></div>
-            <div class="cd-row"><input type="color" value="#ff5a50" aria-label="Accent colour"><input type="file" aria-label="Upload shard"></div>
-            <label class="cd-field cd-field--error" style="display:grid;margin:0">
-              <span class="cd-label cd-field__label">Access key</span>
-              <input class="cd-input" value="0x7F3A-ICE">
-              <span class="cd-field__help">Key rejected. Third attempt locks the terminal.</span>
-            </label>
-            <div class="cd-row"><input type="submit" value="Commit"><button type="reset">Reset</button></div>
-          </div>
-        </fieldset>
-      </form>
-      <details open><summary>What happens to my data?</summary><p>It stays on this machine. Unlike yours, our privacy policy is short.</p></details>
-      <details><summary>Can I change the theme?</summary><p>Set <code>data-theme="hazard"</code> on the root, or press the toggle in the nav bar.</p></details>
-      <div class="cd-row"><span class="cd-btn-wrap"><button class="cd-btn cd-btn--ghost" id="open-dialog">Open dialog</button></span></div>
-      <dialog id="dlg">
-        <h3>Confirm drop</h3>
-        <p>Drop 5 junk items for &#x20AC;$ 3,768? This can't be undone.</p>
-        <form method="dialog" class="cd-row"><span class="cd-btn-wrap"><button class="cd-btn" value="ok">Confirm</button></span><span class="cd-btn-wrap"><button class="cd-btn cd-btn--ghost" value="cancel">Cancel</button></span></form>
-      </dialog>
-    </section>
-
-    <!-- DATA -->
-    <section id="data" class="cd-stack cd-stack--lg">
-      <div class="cd-section"><span class="cd-index"><b>4</b></span><h3 class="cd-section__title">Data</h3><span class="cd-section__rule"></span><span class="cd-label">Live // 00:42</span></div>
-      <div class="cd-grid">
-        <section class="cd-panel cd-panel--plain" style="padding:16px"><div class="cd-readout"><span class="cd-label">// Eddies</span><span><span class="cd-readout__value">48,250</span><span class="cd-readout__unit">&#x20AC;$</span></span><span class="cd-readout__delta cd-readout__delta--up">&#x25B2; 12.4% / 24H</span></div></section>
-        <section class="cd-panel cd-panel--plain" style="padding:16px"><div class="cd-readout"><span class="cd-label">// Heat</span><span><span class="cd-readout__value">87.4</span><span class="cd-readout__unit">%</span></span><span class="cd-readout__delta cd-readout__delta--down">&#x25B2; 31.0% / 1H</span></div></section>
-        <section class="cd-panel cd-panel--plain" style="padding:16px"><div class="cd-readout"><span class="cd-label">// Ping</span><span><span class="cd-readout__value">14</span><span class="cd-readout__unit">MS</span></span><span class="cd-readout__delta cd-readout__delta--up">&#x25BC; 3MS</span></div></section>
-      </div>
-      <div class="tpl-two">
-        <div class="cd-stack" id="meters"></div>
-        <div class="cd-stack">
-          <div><label for="p1">Download</label><progress id="p1" max="100" value="62">62%</progress></div>
-          <div><label for="m1">Battery</label><meter id="m1" min="0" max="100" low="25" high="75" optimum="90" value="81">81%</meter></div>
-          <div><label for="m2">Stealth</label><meter id="m2" min="0" max="100" low="25" high="75" optimum="90" value="18">18%</meter></div>
-        </div>
-      </div>
-      <table>
-        <caption>Contract ledger</caption>
-        <thead><tr><th>ID</th><th>Client</th><th>Status</th><th class="num">Payout</th></tr></thead>
-        <tbody>
-          <tr><td class="cd-mono">0417</td><td>Unnamed broker</td><td><span class="cd-tag cd-tag--success">Paid</span></td><td class="num">&#x20AC;$ 4,200</td></tr>
-          <tr><td class="cd-mono">0418</td><td>Hardware dealer</td><td><span class="cd-tag cd-tag--hazard">Pending</span></td><td class="num">&#x20AC;$ 1,150</td></tr>
-          <tr><td class="cd-mono">0419</td><td>Ex-corporate</td><td><span class="cd-tag">Overdue</span></td><td class="num">&#x20AC;$ 9,800</td></tr>
-        </tbody>
-        <tfoot><tr><td colspan="3">Total</td><td class="num">&#x20AC;$ 15,150</td></tr></tfoot>
-      </table>
-      <figure>
-        <div class="cd-ruler cd-ruler--h" aria-hidden="true"></div>
-        <figcaption>Horizontal ruler &#x2014; decoration for top and bottom edges</figcaption>
-      </figure>
-    </section>
-
-    <footer class="tpl-foot">
-      <div class="cd-data" aria-hidden="true">
-        <span>NODE 0417-A<br>SUBNET 07<br>UPLINK SEC.T2</span>
-        <span><span class="cd-data__hi">0.46554</span><br>3.25604<br>3.25604</span>
-        <span class="cd-binary">0101
-1011
-1101</span>
-      </div>
-      <span class="cd-barcode cd-barcode--hazard" aria-hidden="true"></span>
-      <small>cyber-deck v1.0. AI was used in creating this stylesheet: it was designed and directed by a person, with an AI model helping to write the CSS and this page. Examples are fictional.</small>
-    </footer>
-  </main>
-
-  <div class="cd-ruler cd-ruler--right tpl-rail" aria-hidden="true"></div>
-</div>
-
-<script>
-  // Theme toggle (remembers choice where storage is allowed)
-  const root = document.documentElement, btn = document.getElementById('theme-toggle');
-  const setTheme = t => { root.dataset.theme = t; btn.textContent = t === 'hazard' ? 'Night' : 'Hazard'; btn.setAttribute('aria-pressed', t === 'hazard'); };
-  try { const saved = localStorage.getItem('cd-theme'); if (saved) setTheme(saved); } catch (e) {}
-  btn.addEventListener('click', () => { const t = root.dataset.theme === 'hazard' ? 'night' : 'hazard'; setTheme(t); try { localStorage.setItem('cd-theme', t); } catch (e) {} });
-
-  // Tabs
-  document.querySelectorAll('.cd-tabs').forEach(list => list.addEventListener('click', e => {
-    const tab = e.target.closest('.cd-tab'); if (!tab) return;
-    list.querySelectorAll('.cd-tab').forEach(t => t.setAttribute('aria-selected', t === tab));
-  }));
-
-  // Card selection
-  document.getElementById('cards').addEventListener('click', e => {
-    const card = e.target.closest('.cd-card'); if (!card) return;
-    document.querySelectorAll('#cards .cd-bracket').forEach(b => { const on = b.contains(card); b.classList.toggle('is-selected', on); b.firstElementChild.setAttribute('aria-pressed', on); });
-  });
-
-  // Segmented meters
-  const rows = [['Health', 14, ''], ['RAM', 7, 'cd-meter--accent'], ['Upload', 18, 'cd-meter--success']];
-  document.getElementById('meters').innerHTML = rows.map(([l, n, c]) =>
-    `<div><div class="cd-meter__row"><span class="cd-label">${l}</span><span class="cd-label cd-label--primary">${n * 5}%</span></div>
-     <div class="cd-meter ${c}" role="meter" aria-label="${l}" aria-valuenow="${n * 5}" aria-valuemin="0" aria-valuemax="100">${
-       Array.from({ length: 20 }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</div></div>`).join('');
-
-  // Dialog
-  const dlg = document.getElementById('dlg');
-  document.getElementById('open-dialog').addEventListener('click', () => dlg.showModal());
-</script>
 </body>
 </html>
