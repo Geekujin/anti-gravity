@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Anti-Gravity</title>
 <meta name="description" content="Anti-Gravity: a neo-cyberpunk stylesheet. How to use it, and every element it styles.">
-<link rel="stylesheet" href="v2/anti-gravity.css">
+<link rel="stylesheet" href="anti-gravity/v2/anti-gravity.css">
 <style>
   /* Page-only helpers for the showcase. Not part of anti-gravity.css. */
   :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); background: var(--ag-bg); }
@@ -98,8 +98,8 @@
     <div class="steps">
       <div class="step"><div class="step__num">01</div><div class="step__body">
         <h3>Link the stylesheet</h3>
-        <p class="spec-note">Add this to the <code>&lt;head&gt;</code> of every page. The <code>/v2/</code> file updates in place with fixes and new elements, and never with changes that break your markup.</p>
-<pre><code>&lt;link rel="stylesheet" href="https://style.rogues.nexus/v2/anti-gravity.css"&gt;</code></pre>
+        <p class="spec-note">Add this to the <code>&lt;head&gt;</code> of every page. The <code>/anti-gravity/v2/</code> file updates in place with fixes and new elements, and never with changes that break your markup.</p>
+<pre><code>&lt;link rel="stylesheet" href="https://style.rogues.nexus/anti-gravity/v2/anti-gravity.css"&gt;</code></pre>
       </div></div>
       <div class="step"><div class="step__num">02</div><div class="step__body">
         <h3>Set the theme, the highlight and the body class</h3>
@@ -110,7 +110,7 @@
   &lt;meta charset="utf-8"&gt;
   &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
   &lt;title&gt;Example Site&lt;/title&gt;
-  &lt;link rel="stylesheet" href="https://style.rogues.nexus/v2/anti-gravity.css"&gt;
+  &lt;link rel="stylesheet" href="https://style.rogues.nexus/anti-gravity/v2/anti-gravity.css"&gt;
 &lt;/head&gt;
 &lt;body class="ag"&gt;
   &lt;header class="ag-shell"&gt;
@@ -841,7 +841,8 @@ accessibility</textarea>
     <div class="ag-table-wrap"><table class="ag-table">
       <thead><tr><th>Folder</th><th>Latest</th><th>Status</th><th>Stylesheet</th><th>Release notes</th></tr></thead>
       <tbody>
-        <tr><td class="ag-mono">/v2/</td><td class="ag-mono">2.4 &#xB7; 16 Oct 2026</td><td><span class="ag-status ag-tone-ok">Current</span></td><td class="ag-mono"><a href="v2/anti-gravity.css">v2/anti-gravity.css</a></td><td><a href="v2/">What changed in v2</a></td></tr>
+        <tr><td class="ag-mono">/anti-gravity/v2/</td><td class="ag-mono">2.4 &#xB7; 16 Oct 2026</td><td><span class="ag-status ag-tone-ok">Current</span></td><td class="ag-mono"><a href="anti-gravity/v2/anti-gravity.css">anti-gravity/v2/anti-gravity.css</a></td><td><a href="anti-gravity/v2/">What changed in v2</a></td></tr>
+        <tr><td class="ag-mono">/v2/</td><td class="ag-mono">Same as /anti-gravity/v2/</td><td><span class="ag-status ag-tone-warn">Legacy</span></td><td class="ag-mono"><a href="v2/anti-gravity.css">v2/anti-gravity.css</a></td><td>Old address, kept while sites move over. Loads the current v2 file.</td></tr>
       </tbody>
     </table></div>
   </section>
@@ -936,7 +937,7 @@ accessibility</textarea>
     var warn = document.createElement('div');
     warn.setAttribute('role', 'alert');
     warn.style.cssText = 'position:sticky;top:0;z-index:999;padding:14px 18px;background:#FF2A3D;color:#111113;font:600 15px/1.4 monospace';
-    warn.textContent = (getComputedStyle(root).getPropertyValue('--ag-bg').trim() ? 'anti-gravity.css only partly loaded: the file looks cut short or re-encoded. Download it again. ' : 'anti-gravity.css did not load. ') + 'This page expects it at v2/anti-gravity.css beside it.';
+    warn.textContent = (getComputedStyle(root).getPropertyValue('--ag-bg').trim() ? 'anti-gravity.css only partly loaded: the file looks cut short or re-encoded. Download it again. ' : 'anti-gravity.css did not load. ') + 'This page expects it at anti-gravity/v2/anti-gravity.css beside it.';
     document.body.insertBefore(warn, document.body.firstChild);
   }
 
