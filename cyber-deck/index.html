@@ -11,7 +11,6 @@
   html { scroll-padding-top: 120px; scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body { margin: 0; }
-  .doc-nav { position: sticky; top: 0; z-index: 20; }
   .doc-nav .cd-nav__links { overflow-x: auto; scrollbar-width: none; }
   .doc-nav .cd-nav__links::-webkit-scrollbar { display: none; }
   .doc-nav .cd-nav__link { white-space: nowrap; }
@@ -19,15 +18,6 @@
   .theme-btn { min-height: 32px; padding: 0 10px; border: 1px solid var(--line); background: transparent; color: var(--ink-muted); font: 12px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
   .theme-btn:hover { color: var(--ink); border-color: var(--ink-muted); }
   .theme-btn[aria-pressed="true"], .theme-btn[aria-pressed="true"]:hover { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
-  .doc-shell { display: grid; grid-template-columns: 16px minmax(0, 1fr) 16px; gap: 20px; padding: 0 16px; }
-  .doc-rail { position: sticky; top: 72px; height: calc(100vh - 88px); }
-  .doc-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 80px; padding: 40px 0 96px; }
-  @media (max-width: 760px) { .doc-shell { grid-template-columns: minmax(0, 1fr); } .doc-rail { display: none; } }
-  .hero { padding: 40px 32px 36px; }
-  @media (max-width: 640px) { .hero { padding: 28px 18px; } }
-  .hero__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 28px; }
-  .hero h1 { margin-bottom: 18px; }
-  .hero .lede { font-size: 20px; line-height: 28px; max-width: 64ch; }
   .section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .section__intro { margin: 0; max-width: 72ch; }
   .spec { display: grid; gap: 14px; min-width: 0; align-content: start; }
@@ -60,14 +50,16 @@
   .table-wrap { overflow-x: auto; }
   .table-wrap table { margin: 0; min-width: 520px; }
   .ai-note { display: grid; gap: 8px; padding-top: 24px; border-top: 1px solid var(--line); }
-  .doc-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .js-demo-shell { border: 1px solid var(--line); padding-block: 12px; }
+  .js-demo-shell::before, .js-demo-shell::after { position: static; height: auto; margin-top: 0; align-self: stretch; }
+  .js-demo-shell > .cd-shell__main { padding: 8px 0; gap: 28px; }
   .cut-warning { position: sticky; top: 0; z-index: 99; padding: 14px 18px; background: #ff5a50; color: #0c0708; font: 600 15px/1.4 monospace; }
 </style>
 </head>
 <body>
 
 <!-- ===== Nav bar (.cd-nav) ===== -->
-<nav class="cd-nav doc-nav" aria-label="Sections">
+<nav class="cd-nav cd-nav--sticky doc-nav" aria-label="Sections">
   <a class="cd-nav__brand" href="#top">cyber-deck</a>
   <ul class="cd-nav__links" id="site-nav">
     <li><a class="cd-nav__link" href="#start" aria-current="page">Start</a></li>
@@ -81,6 +73,7 @@
     <li><a class="cd-nav__link" href="#feedback">Feedback</a></li>
     <li><a class="cd-nav__link" href="#data">Data</a></li>
     <li><a class="cd-nav__link" href="#patterns">Patterns</a></li>
+    <li><a class="cd-nav__link" href="#layout">Layout</a></li>
     <li><a class="cd-nav__link" href="#versions">Versions</a></li>
   </ul>
   <span class="cd-nav__status">
@@ -92,20 +85,19 @@
   </span>
 </nav>
 
-<div class="doc-shell" id="top">
-  <div class="cd-ruler doc-rail" aria-hidden="true"></div>
+<div class="cd-shell" id="top">
 
-  <main class="doc-main">
+  <main class="cd-shell__main">
 
     <!-- ===== Header ===== -->
-    <header class="hero cd-surface-1 cd-scan">
-      <div class="hero__bar">
-        <span class="cd-label">ID:CD-0x01 &#xB7; v1.1 &#xB7; style.rogues.nexus</span>
+    <header class="cd-hero cd-surface-1 cd-scan">
+      <div class="cd-hero__bar">
+        <span class="cd-label">ID:CD-0x01 &#xB7; v1.2 &#xB7; style.rogues.nexus</span>
         <span class="cd-barcode" aria-hidden="true"></span>
         <span class="cd-row" style="gap:8px"><i class="cd-dot"></i><span class="cd-label">Uplink // stable</span></span>
       </div>
       <h1 class="cd-glitch">cyber-deck</h1>
-      <p class="lede">A neo-militarist stylesheet with a touch of kitsch: red line-frames, cut corners, hanging header tabs, edge bars, rulers and serials. One file, no framework, no build step. Link it, add one class, and plain HTML picks up the look; the <code>cd-*</code> classes on this page add the rest.</p>
+      <p class="cd-lede">A neo-militarist stylesheet with a touch of kitsch: red line-frames, cut corners, hanging header tabs, edge bars, rulers and serials. One file, no framework, no build step. Link it, add one class, and plain HTML picks up the look; the <code>cd-*</code> classes on this page add the rest.</p>
       <p class="spec-note" style="margin-top:12px">Every example below is live. Its label is the class that draws it; open <b>Code</b> under any example for markup you can copy. The theme buttons in the bar restyle the whole page.</p>
     </header>
 
@@ -131,17 +123,21 @@
   &lt;link rel="stylesheet" href="https://style.rogues.nexus/cyber-deck/v1/cyber-deck.css"&gt;
 &lt;/head&gt;
 &lt;body&gt;
-  &lt;nav class="cd-nav" aria-label="Main"&gt;
+  &lt;nav class="cd-nav cd-nav--sticky" aria-label="Main"&gt;
     &lt;a class="cd-nav__brand" href="/"&gt;Example&lt;/a&gt;
     &lt;ul class="cd-nav__links"&gt;
       &lt;li&gt;&lt;a class="cd-nav__link" href="/" aria-current="page"&gt;Home&lt;/a&gt;&lt;/li&gt;
       &lt;li&gt;&lt;a class="cd-nav__link" href="/projects/"&gt;Projects&lt;/a&gt;&lt;/li&gt;
     &lt;/ul&gt;
   &lt;/nav&gt;
-  &lt;main class="cd-container cd-stack cd-stack--lg"&gt;
-    &lt;h1&gt;Example&lt;/h1&gt;
-    &lt;p&gt;Plain HTML is styled already.&lt;/p&gt;
-  &lt;/main&gt;
+  &lt;div class="cd-shell"&gt;
+    &lt;main class="cd-shell__main"&gt;
+      &lt;header class="cd-hero cd-panel"&gt;
+        &lt;h1&gt;Example&lt;/h1&gt;
+        &lt;p class="cd-lede"&gt;Plain HTML is styled already.&lt;/p&gt;
+      &lt;/header&gt;
+    &lt;/main&gt;
+  &lt;/div&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
           <div class="table-wrap"><table>
@@ -573,14 +569,67 @@
       </div>
     </section>
 
+    <!-- ===== 11 Layout ===== -->
+    <section class="section" id="layout">
+      <div class="cd-section"><span class="cd-index"><b>11</b></span><h2 class="cd-section__title">Page layout</h2><span class="cd-section__rule"></span><span class="cd-label">New in 1.2</span></div>
+      <p class="section__intro">The frame for a whole page: a sticky nav, a shell that draws a ruler down each edge, a hero with the heading and lede, then sections and a footer. This page is built with it.</p>
+      <div class="spec">
+        <code class="cd-spec">.cd-shell &#xB7; __main &#xB7; .cd-hero &#xB7; __bar &#xB7; __foot &#xB7; .cd-lede &#xB7; .cd-footer</code>
+        <p class="spec-note">The rulers are the shell's own <code>::before</code> and <code>::after</code>, so the markup is just the shell and its main column (a <code>&lt;main&gt;</code> on a real page). On a real page they stick under the nav as it scrolls; this example is cut short to fit.</p>
+        <div class="cd-shell js-demo-shell">
+          <div class="cd-shell__main">
+            <header class="cd-hero cd-panel">
+              <span class="cd-panel__tab">// Transmission</span>
+              <span class="cd-panel__serial" aria-hidden="true">PG.0001</span>
+              <div class="cd-hero__bar" aria-hidden="true"><span class="cd-label">ID:PG-0x01</span><span class="cd-barcode"></span></div>
+              <h1>Page heading</h1>
+              <p class="cd-lede">One or two sentences that say what the page is for.</p>
+              <div class="cd-hero__foot" aria-hidden="true">
+                <div class="cd-marker"><span class="cd-marker__letter">A</span><span class="cd-marker__fine">Sector 07</span></div>
+                <div class="cd-data"><span>NODE<br>0417-A</span><span class="cd-data__hi">SIG<br>98.2</span></div>
+              </div>
+            </header>
+            <section class="cd-stack">
+              <div class="cd-section"><span class="cd-index"><b>01</b></span><h2 class="cd-section__title">Section</h2><span class="cd-section__rule"></span></div>
+              <p>Body copy.</p>
+            </section>
+            <footer class="cd-footer">
+              <span class="cd-label">Small print</span>
+              <span class="cd-barcode" aria-hidden="true"></span>
+            </footer>
+          </div>
+        </div>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Class</th><th>Goes on</th><th>Does</th></tr></thead>
+        <tbody>
+          <tr><td class="cd-mono">.cd-nav--sticky</td><td>.cd-nav</td><td>Pins the nav to the top of the window. The body has no margin inside a <code>.cd</code> page, so the nav runs edge to edge.</td></tr>
+          <tr><td class="cd-mono">.cd-shell</td><td>A wrapper after the nav</td><td>Three columns: ruler, content, ruler. The rulers stick under the nav and hide below 760px.</td></tr>
+          <tr><td class="cd-mono">.cd-shell--plain</td><td>.cd-shell</td><td>Same shell without the rulers.</td></tr>
+          <tr><td class="cd-mono">.cd-shell__main</td><td>The shell's &lt;main&gt;</td><td>Centred column, max 1200px, 72px between blocks.</td></tr>
+          <tr><td class="cd-mono">.cd-hero</td><td>A &lt;header&gt;, alone or on .cd-panel</td><td>Opening block with room for a bar, heading, lede and foot.</td></tr>
+          <tr><td class="cd-mono">.cd-hero__bar &#xB7; __foot</td><td>Inside .cd-hero</td><td>Spread rows above the heading and below the lede, for IDs, barcodes, markers and data.</td></tr>
+          <tr><td class="cd-mono">.cd-lede</td><td>The first &lt;p&gt;</td><td>20px intro text, 64 characters wide.</td></tr>
+          <tr><td class="cd-mono">.cd-footer</td><td>A &lt;footer&gt;</td><td>Line above, items spread to each end.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Variable</th><th>Default</th><th>Set it on .cd-shell to</th></tr></thead>
+        <tbody>
+          <tr><td class="cd-mono">--shell-max</td><td class="cd-mono">1200px</td><td>Change the content width.</td></tr>
+          <tr><td class="cd-mono">--rail-top</td><td class="cd-mono">72px</td><td>Change where the rulers stop when sticking. Use 16px with no sticky nav.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
     <!-- ===== Versions ===== -->
     <section class="section" id="versions">
-      <div class="cd-section"><span class="cd-index"><b>11</b></span><h2 class="cd-section__title">Versions</h2><span class="cd-section__rule"></span></div>
+      <div class="cd-section"><span class="cd-index"><b>12</b></span><h2 class="cd-section__title">Versions</h2><span class="cd-section__rule"></span></div>
       <p class="section__intro">Each major version lives in its own folder. Fixes and new elements go into the current folder in place, so every site linking to it updates within minutes. Anything that would break existing markup ships as a new folder instead.</p>
       <div class="table-wrap"><table>
         <thead><tr><th>Folder</th><th>Latest</th><th>Status</th><th>Stylesheet</th><th>Release notes</th></tr></thead>
         <tbody>
-          <tr><td class="cd-mono">/cyber-deck/v1/</td><td class="cd-mono">1.1 &#xB7; 29 Nov 2026</td><td><span class="cd-tag cd-tag--success">Current</span></td><td class="cd-mono"><a href="v1/cyber-deck.css">cyber-deck/v1/cyber-deck.css</a></td><td><a href="v1/">v1 release notes</a></td></tr>
+          <tr><td class="cd-mono">/cyber-deck/v1/</td><td class="cd-mono">1.2 &#xB7; 30 Nov 2026</td><td><span class="cd-tag cd-tag--success">Current</span></td><td class="cd-mono"><a href="v1/cyber-deck.css">cyber-deck/v1/cyber-deck.css</a></td><td><a href="v1/">v1 release notes</a></td></tr>
         </tbody>
       </table></div>
     </section>
@@ -589,14 +638,13 @@
       <span class="cd-label">AI disclosure</span>
       <p class="spec-note">AI was used in creating this stylesheet. cyber-deck was designed and directed by a person, with an AI model (Claude, by Anthropic) helping to write the CSS, the documentation and the examples. Examples are fictional.</p>
     </aside>
-    <footer class="doc-foot">
+    <footer class="cd-footer">
       <div class="cd-data" aria-hidden="true"><span>NODE 0417-A<br>SUBNET 07</span><span class="cd-binary">0101
 1011</span></div>
-      <span class="cd-label"><a href="../">style.rogues.nexus</a> &#xB7; cyber-deck.css v1.1 &#xB7; MIT licence</span>
+      <span class="cd-label"><a href="../">style.rogues.nexus</a> &#xB7; cyber-deck.css v1.2 &#xB7; MIT licence</span>
     </footer>
   </main>
 
-  <div class="cd-ruler cd-ruler--right doc-rail" aria-hidden="true"></div>
 </div>
 
 <script>
