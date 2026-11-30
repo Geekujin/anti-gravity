@@ -1,5 +1,5 @@
 /*!
- * cyber-deck v1.3
+ * cyber-deck v1.4
  * A neo-militarist cyberpunk interface style with a touch of kitsch:
  * red line-frames on warm black, asymmetric cut corners, hanging header tabs,
  * edge bars, rulers, serials and a cyan scanner accent.
@@ -221,7 +221,9 @@
 }
 
 /* ---------- Text ---------- */
-:where(.cd) p { margin: 0 0 var(--cd-space-4); max-width: 72ch; }
+/* Paragraphs fill their container. Set --cd-measure (e.g. 72ch) on a
+   parent to cap line length for long reading. */
+:where(.cd) p { margin: 0 0 var(--cd-space-4); max-width: var(--cd-measure, none); }
 :where(.cd) a {
   color: var(--cd-accent);
   text-decoration: underline;
@@ -1465,7 +1467,7 @@ input.cd-switch:disabled { opacity: 0.45; cursor: not-allowed; }
 }
 
 /* Lede: the larger intro paragraph under a page heading. */
-.cd-lede { font-size: 1.25rem; line-height: 1.75rem; max-width: 64ch; color: var(--cd-ink); }
+.cd-lede { font-size: 1.25rem; line-height: 1.75rem; max-width: var(--cd-measure, none); color: var(--cd-ink); }
 .cd-hero .cd-lede:last-child { margin-bottom: 0; }
 
 /* Footer: page foot with a line above, telemetry left, small print right. */
