@@ -77,8 +77,6 @@ One folder per style, one subfolder per major version. Style-specific details (r
 
 - Keep the file **pure ASCII**. Write any other character as a CSS escape (`"\25B8 "`), and in HTML as an entity (`&#x25B8;`).
 - The last line sets a load marker, `:root { --<prefix>-loaded: 1; }`. Pages use it to detect a cut-off download. Keep it last.
-- Comments describe the style as neo-cyberpunk and name no games, brands or other sites.
-- Public pages carry the AI disclosure (below) and use generic, fictional examples.
 
 ## Adding a style
 
@@ -86,15 +84,6 @@ One folder per style, one subfolder per major version. Style-specific details (r
 2. Add `<name>/README.md` (how to use it, how to release it) and `<name>/index.html` that forwards to `v1/`.
 3. Add a card for it to the front page (`/index.html`) and a row to the tables above.
 4. Commit to a branch, open a pull request, check the pages, then merge.
-
-## Setting up hosting (once)
-
-1. Create a public GitHub repo named `anti-gravity` and push these files to `main`.
-2. In the repo: Settings > Pages > Source: **Deploy from a branch**, branch `main`, folder `/ (root)`.
-3. Settings > Pages > Custom domain: `style.rogues.nexus` (the `CNAME` file already sets it).
-4. At Porkbun, add a DNS record for `rogues.nexus`:
-   - Type `CNAME`, host `style`, answer `geekujin.github.io`
-5. Once the DNS check passes, tick **Enforce HTTPS**.
 
 ## Protecting `main`
 
@@ -105,7 +94,7 @@ A push to `main` reaches every linked site within about 10 minutes, so:
 
 ## AI disclosure
 
-AI was used in creating these stylesheets. Each style was designed and directed by a person, with an AI model (Claude, by Anthropic) helping to write the CSS, the documentation and the examples.
+AI was used in creating these stylesheets. Each style was designed and directed by a person, with an AI model (Claude, by Anthropic) helping to write the CSS, some of the documentation and the examples.
 
 ## Licence
 
