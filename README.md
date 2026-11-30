@@ -9,7 +9,7 @@ Neo-cyberpunk stylesheets for websites, dashboards and small tools, served at **
 | **Anti-Gravity** v2.4 | Wide display type, chamfered plates, one swappable highlight colour. Dark and light themes. | `/anti-gravity/v2/anti-gravity.css` | [Docs](https://style.rogues.nexus/anti-gravity/), [README](anti-gravity/README.md) |
 | **cyber-deck** v1.4 | Neo-militarist red line-frames, cut corners, header tabs, rulers and serials. Night, Hazard and Signal themes. | `/cyber-deck/v1/cyber-deck.css` | [Docs](https://style.rogues.nexus/cyber-deck/), [README](cyber-deck/README.md) |
 
-Anti-Gravity also has an [Obsidian theme](obsidian/README.md).
+Anti-Gravity also has an [Obsidian theme](anti-gravity/obsidian/README.md).
 
 ## Using a style
 
@@ -67,7 +67,7 @@ if (css.getPropertyValue('--cd-loaded').trim() !== '1') { /* reload, or use a lo
   .nojekyll         Serve files as-is (no Jekyll processing)
   anti-gravity/     Anti-Gravity: docs, v2 stylesheet and release notes (see its README)
   cyber-deck/       cyber-deck: docs, v1 stylesheet, release notes, fonts and spin-offs (see its README)
-  obsidian/         Anti-Gravity theme for Obsidian
+  obsidian/         LEGACY: old Obsidian theme address, forwards to anti-gravity/obsidian/
   v2/               LEGACY Anti-Gravity address, forwards to anti-gravity/v2/
 ```
 

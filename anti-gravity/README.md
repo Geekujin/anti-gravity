@@ -4,7 +4,7 @@ A neo-cyberpunk stylesheet: wide display type, chamfered plates and one swappabl
 
 - Docs: https://style.rogues.nexus/anti-gravity/
 - Release notes: https://style.rogues.nexus/anti-gravity/v2/
-- Obsidian theme: https://style.rogues.nexus/obsidian/ (see [`obsidian/README.md`](../obsidian/README.md))
+- Obsidian theme: https://style.rogues.nexus/anti-gravity/obsidian/ (see [`obsidian/README.md`](obsidian/README.md))
 
 This repo is the master copy of `anti-gravity.css`. Every other copy is derived from it.
 
@@ -27,10 +27,12 @@ anti-gravity/
   v2/
     anti-gravity.css    The stylesheet
     index.html          Release notes for v2: new, changed, deprecated, migration
-obsidian/               Anti-Gravity theme for Obsidian (at the repo root so its address doesn't change)
+  obsidian/             Anti-Gravity theme for Obsidian: install page, zip and README
 v2/                     LEGACY: old address, kept while sites move over
   anti-gravity.css      Shim that @imports anti-gravity/v2/anti-gravity.css
   index.html            Redirects to anti-gravity/v2/
+obsidian/               LEGACY: old Obsidian theme address
+  index.html            Redirects to anti-gravity/obsidian/
 ```
 
 The docs page used to be the site's front page. Old links such as `style.rogues.nexus/#forms` are forwarded to `/anti-gravity/#forms` by a small script on the new front page.
@@ -38,6 +40,10 @@ The docs page used to be the site's front page. Old links such as `style.rogues.
 ## Legacy `/v2/` address
 
 Sites first linked to `https://style.rogues.nexus/v2/anti-gravity.css`. That file is now a one-line shim that `@import`s `anti-gravity/v2/anti-gravity.css`, so those sites keep working and keep getting fixes. Never edit the shim. Once every site links to `/anti-gravity/v2/`, delete the root `v2/` folder and its row in the Versions table on the docs page.
+
+## Legacy `/obsidian/` address
+
+The Obsidian theme used to live at `https://style.rogues.nexus/obsidian/`. It moved under `anti-gravity/` so each style keeps its own spin-offs (cyber-deck's will go in `cyber-deck/obsidian/`). The old address is now a page that forwards to the new one, keeping any `#section` link. The old direct zip link (`/obsidian/Anti-Gravity-obsidian.zip`) no longer works: GitHub Pages can't redirect a file, so link to the install page rather than the zip.
 
 ## Releasing a change
 
