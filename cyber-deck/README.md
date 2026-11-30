@@ -22,6 +22,7 @@ This repo is the master copy of cyber-deck. The stylesheet, its fonts and the pa
 - **Print and accessibility:** print styles, high-contrast (forced colours) support, reduced motion, `rem` font sizes.
 - **Utilities:** `cd-container`, `cd-stack`, `cd-row`, `cd-grid`, `cd-text-*`, `cd-surface-*`, `cd-sr-only`, `cd-boot`.
 - **Decoration** (serials, rulers, data blocks, barcodes) is visual only: mark it `aria-hidden="true"`.
+- **Script (optional, since 1.5):** `v1/cyber-deck.js` adds a saved theme switcher (`select[data-cd-theme]`), `cd.status()`, `cd.busy()`, `cd.confirm()` and `cd.toast()`. Link it in the `<head>` after the stylesheet, without `defer`. The stylesheet never depends on it.
 
 ## Layout
 
@@ -31,6 +32,7 @@ cyber-deck/
   index.html          Docs: getting started, palette, every element, variables, print and accessibility
   v1/
     cyber-deck.css    The stylesheet (the master copy)
+    cyber-deck.js     Optional helper script (theme, status, busy, confirm, toasts)
     index.html        Release notes for v1: new, changed, deprecated, fixed
   fonts/              Self-hosted web fonts and their OFL licences (see fonts/README.md)
   cinnamon/           Cinnamon desktop theme in the cyber-deck style (see cinnamon/README.md)
@@ -50,7 +52,7 @@ Anything else built in the cyber-deck style (desktop themes, app themes, dashboa
 
 **Non-breaking** (fixes, new components, new variables):
 
-1. Edit `v1/cyber-deck.css` and bump the version in its header comment (`v1.3` > `v1.4`).
+1. Edit `v1/cyber-deck.css` and bump the version in its header comment (`v1.4` > `v1.5`). Bump `v1/cyber-deck.js` (header comment and `cd.version`) to match, even if only one file changed.
 2. Add a section to the top of `v1/index.html` with tagged entries (New, Changed, Deprecated, Fixed).
 3. Update the version in the docs (`index.html`: header bar, Versions table, footer), in the release notes' footer, on the cyber-deck card in the site's front page (`/index.html`) and in the root README.
 4. If the change adds an element, add a `.spec` block for it to `index.html`. Code snippets are generated from the live example automatically. If it adds or changes a colour, the Palette table must match.
@@ -79,6 +81,7 @@ If a change was made somewhere else first (for example, in the design system), b
 The [repo-wide rules](../README.md#rules-for-every-stylesheet) apply. Specific to cyber-deck:
 
 - The last line must stay `:root { --cd-loaded: 1; }`.
+- `cyber-deck.js` stays optional: nothing in the stylesheet may need it. It sets text with `textContent` only, never `innerHTML`, and keeps everything on `window.cd`.
 - Every theme's text pairings must stay at 4.5:1 or better; check all three after any colour change, and update the Palette table.
 - New variables use the `--cd-` prefix. Font sizes and line heights use `rem`; breakpoints are 640px and 760px.
 - Every new component needs a look in print and in high-contrast mode, with rules added to section 5 if it relies on clip-paths or backgrounds.

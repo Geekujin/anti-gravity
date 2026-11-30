@@ -6,6 +6,7 @@
 <title>cyber-deck</title>
 <meta name="description" content="cyber-deck: a neo-militarist cyberpunk stylesheet. How to use it, and every element it styles.">
 <link rel="stylesheet" href="v1/cyber-deck.css">
+<script src="v1/cyber-deck.js"></script>
 <style>
   /* Page-only helpers for the docs. Not part of cyber-deck.css. */
   html { scroll-padding-top: 120px; scroll-behavior: smooth; }
@@ -82,6 +83,7 @@
     <li><a class="cd-nav__link" href="#data">Data</a></li>
     <li><a class="cd-nav__link" href="#patterns">Patterns</a></li>
     <li><a class="cd-nav__link" href="#layout">Layout</a></li>
+    <li><a class="cd-nav__link" href="#script">Script</a></li>
     <li><a class="cd-nav__link" href="#variables">Variables</a></li>
     <li><a class="cd-nav__link" href="#access">Access</a></li>
     <li><a class="cd-nav__link" href="#versions">Versions</a></li>
@@ -102,7 +104,7 @@
     <!-- ===== Header ===== -->
     <header class="cd-hero cd-surface-1 cd-scan">
       <div class="cd-hero__bar">
-        <span class="cd-label">ID:CD-0x01 &#xB7; v1.4 &#xB7; style.rogues.nexus</span>
+        <span class="cd-label">ID:CD-0x01 &#xB7; v1.5 &#xB7; style.rogues.nexus</span>
         <span class="cd-barcode" aria-hidden="true"></span>
         <span class="cd-row" style="gap:8px"><i class="cd-dot"></i><span class="cd-label">Uplink // stable</span></span>
       </div>
@@ -695,9 +697,92 @@
       </table></div>
     </section>
 
+    <!-- ===== Script ===== -->
+    <section class="section" id="script">
+      <div class="cd-section"><span class="cd-index"><b>13</b></span><h2 class="cd-section__title">Script</h2><span class="cd-section__rule"></span><span class="cd-label">Optional &#xB7; Since 1.5</span></div>
+      <p class="section__intro"><code>cyber-deck.js</code> is an optional helper for tools and apps built on the stylesheet: a theme switcher that remembers the choice, the nav status light, a busy state, a confirm dialog and toasts. The stylesheet works without it. Everything it adds lives on <code>window.cd</code>, and it sets all text with <code>textContent</code>, never as HTML.</p>
+      <div class="spec">
+        <code class="cd-spec">cyber-deck.js</code>
+        <p class="spec-note">Link it in the <code>&lt;head&gt;</code>, after the stylesheet and without <code>defer</code>, so the saved theme is applied before the page draws.</p>
+<pre class="snip-skip"><code>&lt;link rel="stylesheet" href="https://style.rogues.nexus/cyber-deck/v1/cyber-deck.css"&gt;
+&lt;script src="https://style.rogues.nexus/cyber-deck/v1/cyber-deck.js"&gt;&lt;/script&gt;</code></pre>
+      </div>
+      <div class="spec">
+        <code class="cd-spec">.cd-nav__tool &#xB7; select[data-cd-theme] &#xB7; [data-cd-status]</code>
+        <p class="spec-note">Any <code>select</code> with <code>data-cd-theme</code> becomes a theme switcher, saved in the browser and kept in step across tabs. <code>.cd-nav__tool</code> holds a visible label and a small control in the nav bar, next to the links; <code>.cd-nav__status</code> stays far right. Try it: it restyles this page.</p>
+        <nav class="cd-nav" aria-label="Script example">
+          <a class="cd-nav__brand" href="#script">Example</a>
+          <ul class="cd-nav__links">
+            <li><a class="cd-nav__link" href="#script" aria-current="page">Tool</a></li>
+          </ul>
+          <span class="cd-nav__tool">
+            <label for="demo-theme">Theme</label>
+            <select id="demo-theme" data-cd-theme>
+              <option value="night">Night</option>
+              <option value="hazard">Hazard</option>
+              <option value="signal">Signal</option>
+            </select>
+          </span>
+          <span class="cd-nav__status" data-cd-status><i class="cd-dot"></i><span class="cd-label">Ready</span></span>
+        </nav>
+      </div>
+      <div class="grid-2">
+        <div class="spec">
+          <code class="cd-spec">cd.status() &#xB7; .cd-dot--busy &#xB7; --error &#xB7; --idle</code>
+          <p class="spec-note">Sets the text and light of every <code>[data-cd-status]</code> element (one with a <code>.cd-dot</code> and a <code>.cd-label</code>). States: <code>ready</code>, <code>busy</code>, <code>error</code>, <code>idle</code>. The dot classes also work on their own.</p>
+          <div class="cd-row"><i class="cd-dot"></i><i class="cd-dot cd-dot--busy"></i><i class="cd-dot cd-dot--error"></i><i class="cd-dot cd-dot--idle"></i></div>
+          <div class="cd-row snip-skip"><span class="cd-btn-wrap"><button class="cd-btn cd-btn--ghost cd-btn--sm js-status" type="button" data-state="busy">Busy</button></span><span class="cd-btn-wrap"><button class="cd-btn cd-btn--ghost cd-btn--sm js-status" type="button" data-state="error">Error</button></span><span class="cd-btn-wrap"><button class="cd-btn cd-btn--ghost cd-btn--sm js-status" type="button" data-state="ready">Ready</button></span></div>
+<pre class="snip-skip"><code>cd.status('Querying', 'busy');
+cd.status('Lookup failed', 'error');
+cd.status('Complete', 'ready');</code></pre>
+        </div>
+        <div class="spec">
+          <code class="cd-spec">cd.busy() &#xB7; [data-cd-busy] &#xB7; [data-cd-idle]</code>
+          <p class="spec-note">Disables the buttons inside a form or panel, shows its <code>[data-cd-busy]</code> parts and hides its <code>[data-cd-idle]</code> parts, and sets the status to busy. Turning it off re-enables only the buttons it disabled.</p>
+          <form class="cd-panel cd-panel--plain js-busy-demo" id="demo-busy">
+            <div class="cd-row">
+              <span class="cd-btn-wrap"><button class="cd-btn cd-btn--sm" type="submit">Run</button></span>
+              <span class="cd-row" data-cd-busy hidden><span class="cd-spinner" role="status" aria-label="Working"><i></i><i></i><i></i><i></i></span><span class="cd-label">Working</span></span>
+              <span class="cd-label" data-cd-idle>// Ready</span>
+            </div>
+          </form>
+<pre class="snip-skip"><code>cd.busy('demo-busy', true, 'Querying');
+// ...do the work...
+cd.busy('demo-busy', false);
+cd.status('Complete', 'ready');</code></pre>
+        </div>
+        <div class="spec">
+          <code class="cd-spec">cd.confirm()</code>
+          <p class="spec-note">Builds a styled <code>dialog</code>, opens it, and removes it when closed. Returns a promise: <code>true</code> for confirm, <code>false</code> for cancel or Esc. Focus starts on Cancel, so Enter never confirms by accident. No dialog markup needed.</p>
+          <div class="cd-row snip-skip"><span class="cd-btn-wrap"><button class="cd-btn cd-btn--ghost js-confirm" type="button">Open confirm</button></span><span class="cd-label js-confirm-out">// Waiting</span></div>
+<pre class="snip-skip"><code>cd.confirm('Clear results', 'This wipes the current output.', { ok: 'Clear', cancel: 'Keep' })
+  .then(function (ok) {
+    if (ok) { /* clear it */ }
+  });</code></pre>
+        </div>
+        <div class="spec">
+          <code class="cd-spec">cd.toast()</code>
+          <p class="spec-note">Adds a toast to a stack in the bottom-right corner (made on first use, with <code>role="status"</code>). Tones: <code>primary</code> (default), <code>info</code>, <code>success</code>, <code>hazard</code>. Toasts leave after 5 seconds; <code>timeout: 0</code> keeps one until dismissed.</p>
+          <div class="cd-row snip-skip"><span class="cd-btn-wrap"><button class="cd-btn cd-btn--ghost cd-btn--sm js-toast" type="button" data-tone="success">Success</button></span><span class="cd-btn-wrap"><button class="cd-btn cd-btn--ghost cd-btn--sm js-toast" type="button" data-tone="info">Info</button></span><span class="cd-btn-wrap"><button class="cd-btn cd-btn--ghost cd-btn--sm js-toast" type="button" data-tone="hazard">Hazard</button></span><span class="cd-btn-wrap"><button class="cd-btn cd-btn--ghost cd-btn--sm js-toast" type="button" data-tone="">Primary</button></span></div>
+<pre class="snip-skip"><code>cd.toast('Export ready', 'Saved to your downloads.', { tone: 'success' });
+cd.toast('Link dropped', { timeout: 0 });  // stays until dismissed</code></pre>
+        </div>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Call</th><th>Does</th></tr></thead>
+        <tbody>
+          <tr><td class="cd-mono">cd.theme.get() &#xB7; cd.theme.set(name)</td><td>Reads or sets the theme (<code>night</code>, <code>hazard</code>, <code>signal</code>) and saves it. Fires <code>cd-themechange</code> on <code>&lt;html&gt;</code>.</td></tr>
+          <tr><td class="cd-mono">cd.status(text, state)</td><td>Updates every <code>[data-cd-status]</code>. State is <code>ready</code>, <code>busy</code>, <code>error</code> or <code>idle</code>.</td></tr>
+          <tr><td class="cd-mono">cd.busy(scope, on, text)</td><td>Scope is an element or its id. Text is the busy status, default "Working".</td></tr>
+          <tr><td class="cd-mono">cd.confirm(title, message, options)</td><td>Options: <code>ok</code> and <code>cancel</code> button labels. Returns a promise of <code>true</code> or <code>false</code>.</td></tr>
+          <tr><td class="cd-mono">cd.toast(title, text, options)</td><td>Options: <code>tone</code>, <code>timeout</code> in ms. Returns <code>{ element, dismiss }</code>.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
     <!-- ===== Variables ===== -->
     <section class="section" id="variables">
-      <div class="cd-section"><span class="cd-index"><b>13</b></span><h2 class="cd-section__title">Variables</h2><span class="cd-section__rule"></span></div>
+      <div class="cd-section"><span class="cd-index"><b>14</b></span><h2 class="cd-section__title">Variables</h2><span class="cd-section__rule"></span></div>
       <p class="section__intro">Every variable starts <code>--cd-</code>, so it can't collide with other CSS on the page. Colours are set on the <code>.cd</code> root and on anything with a <code>data-theme</code>; sizes, timing and fonts are on <code>:root</code>. Override a value by setting the <code>--cd-</code> name on the element or a parent.</p>
 <pre data-label="Override"><code>.my-panel { --cd-primary: #4ff3f9; }       /* one panel in cyan */
 .cd-shell { --cd-shell-max: 960px; }       /* a narrower page */</code></pre>
@@ -744,7 +829,7 @@
 
     <!-- ===== Print and accessibility ===== -->
     <section class="section" id="access">
-      <div class="cd-section"><span class="cd-index"><b>14</b></span><h2 class="cd-section__title">Print &amp; accessibility</h2><span class="cd-section__rule"></span></div>
+      <div class="cd-section"><span class="cd-index"><b>15</b></span><h2 class="cd-section__title">Print &amp; accessibility</h2><span class="cd-section__rule"></span></div>
       <div class="table-wrap"><table>
         <thead><tr><th>Situation</th><th>What cyber-deck does</th></tr></thead>
         <tbody>
@@ -761,12 +846,12 @@
 
     <!-- ===== Versions ===== -->
     <section class="section" id="versions">
-      <div class="cd-section"><span class="cd-index"><b>15</b></span><h2 class="cd-section__title">Versions</h2><span class="cd-section__rule"></span></div>
+      <div class="cd-section"><span class="cd-index"><b>16</b></span><h2 class="cd-section__title">Versions</h2><span class="cd-section__rule"></span></div>
       <p class="section__intro">Each major version lives in its own folder. Fixes and new elements go into the current folder in place, so every site linking to it updates within minutes. Anything that would break existing markup ships as a new folder instead.</p>
       <div class="table-wrap"><table>
         <thead><tr><th>Folder</th><th>Latest</th><th>Status</th><th>Stylesheet</th><th>Release notes</th></tr></thead>
         <tbody>
-          <tr><td class="cd-mono">/cyber-deck/v1/</td><td class="cd-mono">1.4 &#xB7; 30 Nov 2026</td><td><span class="cd-tag cd-tag--success">Current</span></td><td class="cd-mono"><a href="v1/cyber-deck.css">cyber-deck/v1/cyber-deck.css</a></td><td><a href="v1/">v1 release notes</a></td></tr>
+          <tr><td class="cd-mono">/cyber-deck/v1/</td><td class="cd-mono">1.5 &#xB7; 30 Nov 2026</td><td><span class="cd-tag cd-tag--success">Current</span></td><td class="cd-mono"><a href="v1/cyber-deck.css">cyber-deck/v1/cyber-deck.css</a><br><a href="v1/cyber-deck.js">cyber-deck/v1/cyber-deck.js</a> (optional)</td><td><a href="v1/">v1 release notes</a></td></tr>
         </tbody>
       </table></div>
     </section>
@@ -778,7 +863,7 @@
     <footer class="cd-footer">
       <div class="cd-data" aria-hidden="true"><span>NODE 0417-A<br>SUBNET 07</span><span class="cd-binary">0101
 1011</span></div>
-      <span class="cd-label"><a href="../">style.rogues.nexus</a> &#xB7; cyber-deck.css v1.4 &#xB7; MIT licence</span>
+      <span class="cd-label"><a href="../">style.rogues.nexus</a> &#xB7; cyber-deck v1.5 &#xB7; MIT licence</span>
     </footer>
   </main>
 
@@ -850,12 +935,18 @@
 
   /* ---- Theme ---- */
   var themeBtns = Array.prototype.slice.call(document.querySelectorAll('[data-set-theme]'));
-  function setTheme(t) {
-    root.dataset.theme = t;
+  function syncTheme() {
+    var t = root.dataset.theme;
     themeBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.setTheme === t ? 'true' : 'false'); });
     refresh();
   }
+  function setTheme(t) {
+    if (window.cd) window.cd.theme.set(t); else root.dataset.theme = t;
+    syncTheme();
+  }
   themeBtns.forEach(function (b) { b.addEventListener('click', function () { setTheme(b.dataset.setTheme); }); });
+  root.addEventListener('cd-themechange', syncTheme);
+  syncTheme();
 
   /* ---- Tabs and cards ---- */
   document.querySelectorAll('.js-tabs').forEach(function (list) {
@@ -876,6 +967,34 @@
   /* ---- Dialog ---- */
   var dlg = document.getElementById('demo-dialog');
   document.querySelectorAll('.js-open-dialog').forEach(function (b) { b.addEventListener('click', function () { dlg.showModal(); }); });
+
+  /* ---- Script demos (cyber-deck.js) ---- */
+  if (window.cd) {
+    document.querySelectorAll('.js-status').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var st = b.dataset.state;
+        window.cd.status(st === 'busy' ? 'Querying' : st === 'error' ? 'Lookup failed' : 'Ready', st);
+      });
+    });
+    var busyForm = document.getElementById('demo-busy');
+    busyForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      window.cd.busy(busyForm, true, 'Querying');
+      setTimeout(function () { window.cd.busy(busyForm, false); window.cd.status('Ready', 'ready'); }, 1800);
+    });
+    var out = document.querySelector('.js-confirm-out');
+    document.querySelector('.js-confirm').addEventListener('click', function () {
+      window.cd.confirm('Clear results', 'This wipes the current output.', { ok: 'Clear', cancel: 'Keep' }).then(function (ok) {
+        out.textContent = ok ? '// Confirmed' : '// Cancelled';
+      });
+    });
+    document.querySelectorAll('.js-toast').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var tone = b.dataset.tone;
+        window.cd.toast(tone ? tone.charAt(0).toUpperCase() + tone.slice(1) + ' toast' : 'Primary toast', 'Leaves in 5 seconds.', { tone: tone });
+      });
+    });
+  }
 
   /* ---- Site nav: highlight the section in view ---- */
   var links = Array.prototype.slice.call(document.querySelectorAll('#site-nav a'));
