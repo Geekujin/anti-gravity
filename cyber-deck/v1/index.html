@@ -38,9 +38,27 @@
 <pre data-label="Link it"><code>&lt;link rel="stylesheet" href="https://style.rogues.nexus/cyber-deck/v1/cyber-deck.css"&gt;</code></pre>
   </header>
 
+  <section class="release" id="v1.3">
+    <div class="cd-section"><span class="cd-index"><b>1.3</b></span><h2 class="cd-section__title">Self-contained</h2><span class="cd-section__rule"></span></div>
+    <div class="release__meta"><span class="cd-label">30 Nov 2026</span><span class="cd-tag cd-tag--success">Current</span></div>
+    <div>
+      <div class="entry"><span class="cd-tag cd-tag--new">New</span><p>Fonts are self-hosted in <code>/cyber-deck/fonts/</code>, so nothing loads from a third party. Their OFL licences are in the same folder.</p></div>
+      <div class="entry"><span class="cd-tag cd-tag--new">New</span><p>Every variable has a <code>--cd-</code> name (<code>--cd-primary</code>, <code>--cd-space-4</code>, <code>--cd-font-mono</code> and so on).</p></div>
+      <div class="entry"><span class="cd-tag cd-tag--new">New</span><p>Print styles: black on white in any theme, no decoration or motion, and panels kept whole across pages.</p></div>
+      <div class="entry"><span class="cd-tag cd-tag--new">New</span><p>High-contrast (forced colours) support: real borders on clipped frames, and system highlight colours for selected and current states.</p></div>
+      <div class="entry"><span class="cd-tag cd-tag--new">New</span><p>Components: <code>.cd-switch</code>, <code>.cd-toast</code> (with <code>.cd-toast-stack</code>), <code>.cd-crumbs</code>, <code>.cd-pager</code>, <code>.cd-accordion</code> and <code>.cd-spinner</code>.</p></div>
+      <div class="entry"><span class="cd-tag cd-tag--new">New</span><p>Docs: Palette, Variables and Print &amp; accessibility sections.</p></div>
+      <div class="entry"><span class="cd-tag cd-tag--accent">Changed</span><p>Colour variables live on the <code>.cd</code> root and on themed elements instead of <code>:root</code>, so they no longer leak onto pages that don't use cyber-deck.</p></div>
+      <div class="entry"><span class="cd-tag cd-tag--accent">Changed</span><p>Font sizes are in <code>rem</code>, so text follows the browser's font-size setting. Nothing changes at default settings.</p></div>
+      <div class="entry"><span class="cd-tag cd-tag--accent">Changed</span><p>Breakpoints settle on 640px and 760px. The nav bar switches to its phone layout at 760px (was 720px).</p></div>
+      <div class="entry"><span class="cd-tag cd-tag--accent">Changed</span><p>Setting an old unprefixed variable (for example <code>--primary</code>) no longer restyles components; set the <code>--cd-</code> name. Reading the old names still works.</p></div>
+      <div class="entry"><span class="cd-tag cd-tag--hazard">Deprecated</span><p>The unprefixed variable names: <code>--bg</code>, <code>--surface-*</code>, <code>--ink</code>, <code>--ink-muted</code>, <code>--primary</code>, <code>--primary-wash</code>, <code>--on-primary</code>, <code>--danger</code>, <code>--line</code>, <code>--accent</code>, <code>--hazard</code>, <code>--success</code>, <code>--focus</code>, <code>--glow-*</code>, <code>--space-*</code>, <code>--chamfer-*</code>, <code>--edge-bar</code>, <code>--bracket</code>, <code>--tick-*</code>, <code>--tab-height</code>, <code>--dur-*</code> and <code>--font-*</code>. Use the same name with <code>--cd-</code> in front. They're removed in v2. <code>--cut</code> and <code>--segments</code> still work as fallbacks for <code>--cd-cut</code> and <code>--cd-segments</code>.</p></div>
+    </div>
+  </section>
+
   <section class="release" id="v1.2">
     <div class="cd-section"><span class="cd-index"><b>1.2</b></span><h2 class="cd-section__title">Page layout</h2><span class="cd-section__rule"></span></div>
-    <div class="release__meta"><span class="cd-label">30 Nov 2026</span><span class="cd-tag cd-tag--success">Current</span></div>
+    <div class="release__meta"><span class="cd-label">30 Nov 2026</span></div>
     <div>
       <div class="entry"><span class="cd-tag cd-tag--new">New</span><p><code>.cd-shell</code>: a page shell that draws a ruler down each edge from its own <code>::before</code> and <code>::after</code>. The rulers stick under the nav and hide below 760px. <code>.cd-shell--plain</code> drops them.</p></div>
       <div class="entry"><span class="cd-tag cd-tag--new">New</span><p><code>.cd-shell__main</code>, <code>.cd-hero</code> (with <code>__bar</code> and <code>__foot</code>), <code>.cd-lede</code> and <code>.cd-footer</code>, so a page needs no layout CSS of its own.</p></div>
@@ -75,7 +93,7 @@
 
   <footer class="notes-foot">
     <span class="cd-label"><a href="../">Back to docs</a></span>
-    <span class="cd-label">cyber-deck.css v1.2 &#xB7; MIT licence</span>
+    <span class="cd-label">cyber-deck.css v1.3 &#xB7; MIT licence</span>
   </footer>
 </main>
 

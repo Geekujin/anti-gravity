@@ -15,25 +15,25 @@
   .doc-nav .cd-nav__links::-webkit-scrollbar { display: none; }
   .doc-nav .cd-nav__link { white-space: nowrap; }
   .theme-set { display: inline-flex; gap: 4px; }
-  .theme-btn { min-height: 32px; padding: 0 10px; border: 1px solid var(--line); background: transparent; color: var(--ink-muted); font: 12px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
-  .theme-btn:hover { color: var(--ink); border-color: var(--ink-muted); }
-  .theme-btn[aria-pressed="true"], .theme-btn[aria-pressed="true"]:hover { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+  .theme-btn { min-height: 32px; padding: 0 10px; border: 1px solid var(--cd-line); background: transparent; color: var(--cd-ink-muted); font: 12px/1 var(--cd-font-mono); letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
+  .theme-btn:hover { color: var(--cd-ink); border-color: var(--cd-ink-muted); }
+  .theme-btn[aria-pressed="true"], .theme-btn[aria-pressed="true"]:hover { background: var(--cd-primary); border-color: var(--cd-primary); color: var(--cd-on-primary); }
   .section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .section__intro { margin: 0; max-width: 72ch; }
   .spec { display: grid; gap: 14px; min-width: 0; align-content: start; }
-  .spec > code.cd-spec { font-family: var(--font-mono); font-size: 13px; color: var(--primary); background: none; padding: 0; }
-  .spec-note { margin: 0; max-width: 72ch; color: var(--ink-muted); font-size: 15px; line-height: 21px; }
-  .snippet { border-top: 1px solid var(--line); padding-top: 6px; margin: 0; }
-  .snippet > summary { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0; font-family: var(--font-mono); font-size: 12px; font-weight: 400; letter-spacing: 0.14em; color: var(--ink-muted); }
-  .snippet > summary::before { content: "+"; width: auto; height: auto; border: 0; transform: none; color: var(--primary); }
+  .spec > code.cd-spec { font-family: var(--cd-font-mono); font-size: 13px; color: var(--cd-primary); background: none; padding: 0; }
+  .spec-note { margin: 0; max-width: 72ch; color: var(--cd-ink-muted); font-size: 15px; line-height: 21px; }
+  .snippet { border-top: 1px solid var(--cd-line); padding-top: 6px; margin: 0; }
+  .snippet > summary { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0; font-family: var(--cd-font-mono); font-size: 12px; font-weight: 400; letter-spacing: 0.14em; color: var(--cd-ink-muted); }
+  .snippet > summary::before { content: "+"; width: auto; height: auto; border: 0; transform: none; color: var(--cd-primary); }
   .snippet[open] > summary::before { content: "-"; transform: none; }
   .snippet > :not(summary) { padding-left: 0; }
   .snippet pre { margin: 6px 0 0; max-height: 380px; font-size: 13px; line-height: 19px; }
-  .snippet__copy { margin-left: auto; min-height: 30px; padding: 0 10px; border: 1px solid var(--line); background: transparent; color: var(--ink-muted); font: 11px var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
-  .snippet__copy:hover { color: var(--ink); border-color: var(--ink-muted); }
+  .snippet__copy { margin-left: auto; min-height: 30px; padding: 0 10px; border: 1px solid var(--cd-line); background: transparent; color: var(--cd-ink-muted); font: 11px var(--cd-font-mono); letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
+  .snippet__copy:hover { color: var(--cd-ink); border-color: var(--cd-ink-muted); }
   .steps { display: grid; gap: 32px; }
   .step { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; align-items: start; }
-  .step__num { font-family: var(--font-display); font-weight: 700; font-size: 28px; line-height: 1; color: var(--primary); }
+  .step__num { font-family: var(--cd-font-display); font-weight: 700; font-size: 28px; line-height: 1; color: var(--cd-primary); }
   .step__body { display: grid; gap: 12px; min-width: 0; }
   .step__body h3 { margin: 0; }
   @media (max-width: 640px) { .step { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
@@ -41,18 +41,25 @@
   .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 28px 24px; align-items: start; }
   .tokens { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
   .token { display: grid; gap: 6px; }
-  .token__chip { height: 56px; border: 1px solid var(--line); }
-  .token code { background: none; padding: 0; color: var(--ink); font-size: 13px; }
-  .token__val { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; color: var(--ink-muted); }
-  .type-row { display: grid; grid-template-columns: minmax(150px, 220px) minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); }
-  .type-row > code { background: none; padding: 0; color: var(--primary); font-size: 13px; }
+  .token__chip { height: 56px; border: 1px solid var(--cd-line); }
+  .token code { background: none; padding: 0; color: var(--cd-ink); font-size: 13px; }
+  .token__val { font-family: var(--cd-font-mono); font-size: 12px; letter-spacing: 0.08em; color: var(--cd-ink-muted); }
+  .type-row { display: grid; grid-template-columns: minmax(150px, 220px) minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--cd-line); }
+  .type-row > code { background: none; padding: 0; color: var(--cd-primary); font-size: 13px; }
   @media (max-width: 640px) { .type-row { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
   .table-wrap { overflow-x: auto; }
   .table-wrap table { margin: 0; min-width: 520px; }
-  .ai-note { display: grid; gap: 8px; padding-top: 24px; border-top: 1px solid var(--line); }
-  .js-demo-shell { border: 1px solid var(--line); padding-block: 12px; }
+  .ai-note { display: grid; gap: 8px; padding-top: 24px; border-top: 1px solid var(--cd-line); }
+  .js-demo-shell { border: 1px solid var(--cd-line); padding-block: 12px; }
   .js-demo-shell::before, .js-demo-shell::after { position: static; height: auto; margin-top: 0; align-self: stretch; }
   .js-demo-shell > .cd-shell__main { padding: 8px 0; gap: 28px; }
+  .js-demo-stack { position: static; width: 100%; }
+  .palette td { vertical-align: middle; }
+  .palette td:first-child { white-space: nowrap; }
+  .pal { display: flex; align-items: center; gap: 10px; white-space: nowrap; font-family: var(--cd-font-mono); font-size: 13px; }
+  .pal i { width: 22px; height: 22px; flex: none; border: 1px solid var(--cd-line); }
+  .pal small { color: var(--cd-ink-muted); }
+  .pal--low small { color: var(--cd-hazard); }
   .cut-warning { position: sticky; top: 0; z-index: 99; padding: 14px 18px; background: #ff5a50; color: #0c0708; font: 600 15px/1.4 monospace; }
 </style>
 </head>
@@ -64,6 +71,7 @@
   <ul class="cd-nav__links" id="site-nav">
     <li><a class="cd-nav__link" href="#start" aria-current="page">Start</a></li>
     <li><a class="cd-nav__link" href="#colour">Colour</a></li>
+    <li><a class="cd-nav__link" href="#palette">Palette</a></li>
     <li><a class="cd-nav__link" href="#type">Type</a></li>
     <li><a class="cd-nav__link" href="#text">Text</a></li>
     <li><a class="cd-nav__link" href="#frames">Frames</a></li>
@@ -74,6 +82,8 @@
     <li><a class="cd-nav__link" href="#data">Data</a></li>
     <li><a class="cd-nav__link" href="#patterns">Patterns</a></li>
     <li><a class="cd-nav__link" href="#layout">Layout</a></li>
+    <li><a class="cd-nav__link" href="#variables">Variables</a></li>
+    <li><a class="cd-nav__link" href="#access">Access</a></li>
     <li><a class="cd-nav__link" href="#versions">Versions</a></li>
   </ul>
   <span class="cd-nav__status">
@@ -92,7 +102,7 @@
     <!-- ===== Header ===== -->
     <header class="cd-hero cd-surface-1 cd-scan">
       <div class="cd-hero__bar">
-        <span class="cd-label">ID:CD-0x01 &#xB7; v1.2 &#xB7; style.rogues.nexus</span>
+        <span class="cd-label">ID:CD-0x01 &#xB7; v1.3 &#xB7; style.rogues.nexus</span>
         <span class="cd-barcode" aria-hidden="true"></span>
         <span class="cd-row" style="gap:8px"><i class="cd-dot"></i><span class="cd-label">Uplink // stable</span></span>
       </div>
@@ -101,7 +111,7 @@
       <p class="spec-note" style="margin-top:12px">Every example below is live. Its label is the class that draws it; open <b>Code</b> under any example for markup you can copy. The theme buttons in the bar restyle the whole page.</p>
     </header>
 
-    <!-- ===== 00 Start ===== -->
+    <!-- ===== Start ===== -->
     <section class="section" id="start">
       <div class="cd-section"><span class="cd-index"><b>00</b></span><h2 class="cd-section__title">Getting started</h2><span class="cd-section__rule"></span></div>
       <p class="section__intro">Five minutes from a blank page to a working layout.</p>
@@ -168,8 +178,8 @@
           </table></div>
         </div></div>
         <div class="step"><div class="step__num">05</div><div class="step__body">
-          <h3>Optional: self-hosted fonts and a load check</h3>
-          <p class="spec-note">Fonts load from Google Fonts through an <code>@import</code> at the top of the stylesheet. To keep visitors off Google, serve Chakra Petch, Rajdhani and Share Tech Mono yourself, delete the <code>@import</code> line from your copy, and add your own <code>@font-face</code> rules.</p>
+          <h3>Fonts and a load check</h3>
+          <p class="spec-note">Chakra Petch, Rajdhani and Share Tech Mono are served from <code>/cyber-deck/fonts/</code> beside the stylesheet, so nothing loads from a third party. They're open-licensed (OFL); the licences sit in the same folder. If you keep a local copy of the stylesheet, copy the <code>fonts</code> folder next to its parent folder too, or the page falls back to system fonts.</p>
           <p class="spec-note">The stylesheet ends with a marker, so a page can tell whether the whole file arrived:</p>
 <pre><code>if (!getComputedStyle(document.documentElement).getPropertyValue('--cd-loaded').trim()) {
   console.warn('cyber-deck.css did not load completely');
@@ -178,7 +188,7 @@
       </div>
     </section>
 
-    <!-- ===== 01 Colour ===== -->
+    <!-- ===== Colour ===== -->
     <section class="section" id="colour">
       <div class="cd-section"><span class="cd-index"><b>01</b></span><h2 class="cd-section__title">Colour</h2><span class="cd-section__rule"></span></div>
       <p class="section__intro">Three themes share one set of names, so components never change between them. The values below follow the theme picked in the bar.</p>
@@ -213,9 +223,35 @@
       </div>
     </section>
 
-    <!-- ===== 02 Type ===== -->
+    <!-- ===== Palette ===== -->
+    <section class="section" id="palette">
+      <div class="cd-section"><span class="cd-index"><b>02</b></span><h2 class="cd-section__title">Palette</h2><span class="cd-section__rule"></span><span class="cd-label">Master values</span></div>
+      <p class="section__intro">Every colour in every theme, with its contrast against what it sits on. This table is the source for anything built in the cyber-deck style: desktop themes, app themes, dashboards. Take colours from here, not from screenshots.</p>
+      <div class="table-wrap"><table class="palette">
+        <thead><tr><th>Variable</th><th>Use</th><th>Night</th><th>Hazard</th><th>Signal</th></tr></thead>
+        <tbody>
+          <tr><td class="cd-mono">--cd-bg</td><td>Page ground</td><td><span class="pal"><i style="background:#0c0708"></i>#0C0708 <small>&#x2014;</small></span></td><td><span class="pal"><i style="background:#f9e900"></i>#F9E900 <small>&#x2014;</small></span></td><td><span class="pal"><i style="background:#111113"></i>#111113 <small>&#x2014;</small></span></td></tr>
+          <tr><td class="cd-mono">--cd-surface-100</td><td>Panels</td><td><span class="pal"><i style="background:#160c0e"></i>#160C0E <small>&#x2014;</small></span></td><td><span class="pal"><i style="background:#fff25a"></i>#FFF25A <small>&#x2014;</small></span></td><td><span class="pal"><i style="background:#151518"></i>#151518 <small>&#x2014;</small></span></td></tr>
+          <tr><td class="cd-mono">--cd-surface-200</td><td>Fields, code</td><td><span class="pal"><i style="background:#1f1013"></i>#1F1013 <small>&#x2014;</small></span></td><td><span class="pal"><i style="background:#fff69c"></i>#FFF69C <small>&#x2014;</small></span></td><td><span class="pal"><i style="background:#19191d"></i>#19191D <small>&#x2014;</small></span></td></tr>
+          <tr><td class="cd-mono">--cd-surface-300</td><td>Hover, tracks</td><td><span class="pal"><i style="background:#2b161a"></i>#2B161A <small>&#x2014;</small></span></td><td><span class="pal"><i style="background:#fffbd6"></i>#FFFBD6 <small>&#x2014;</small></span></td><td><span class="pal"><i style="background:#232328"></i>#232328 <small>&#x2014;</small></span></td></tr>
+          <tr><td class="cd-mono">--cd-ink</td><td>Body text</td><td><span class="pal"><i style="background:#f2e9e6"></i>#F2E9E6 <small>16.74:1 on --cd-bg</small></span></td><td><span class="pal"><i style="background:#0a0a0a"></i>#0A0A0A <small>15.73:1 on --cd-bg</small></span></td><td><span class="pal"><i style="background:#f2f1ee"></i>#F2F1EE <small>16.70:1 on --cd-bg</small></span></td></tr>
+          <tr><td class="cd-mono">--cd-ink-muted</td><td>Labels, help</td><td><span class="pal"><i style="background:#a39190"></i>#A39190 <small>6.68:1 on --cd-bg</small></span></td><td><span class="pal"><i style="background:#4d4600"></i>#4D4600 <small>7.61:1 on --cd-bg</small></span></td><td><span class="pal"><i style="background:#9a9aa2"></i>#9A9AA2 <small>6.75:1 on --cd-bg</small></span></td></tr>
+          <tr><td class="cd-mono">--cd-primary</td><td>The voice: frames, headings, buttons</td><td><span class="pal"><i style="background:#ff5a50"></i>#FF5A50 <small>6.51:1 on --cd-bg</small></span></td><td><span class="pal"><i style="background:#0a0a0a"></i>#0A0A0A <small>15.73:1 on --cd-bg</small></span></td><td><span class="pal"><i style="background:#ff2a3d"></i>#FF2A3D <small>5.07:1 on --cd-bg</small></span></td></tr>
+          <tr><td class="cd-mono">--cd-primary-wash</td><td>Tinted fills</td><td><span class="pal"><i style="background:#3a1416"></i>#3A1416 <small>&#x2014;</small></span></td><td><span class="pal"><i style="background:#e6d500"></i>#E6D500 <small>&#x2014;</small></span></td><td><span class="pal"><i style="background:#2a0b10"></i>#2A0B10 <small>&#x2014;</small></span></td></tr>
+          <tr><td class="cd-mono">--cd-on-primary</td><td>Text on primary</td><td><span class="pal"><i style="background:#0c0708"></i>#0C0708 <small>6.51:1 on --cd-primary</small></span></td><td><span class="pal"><i style="background:#f9e900"></i>#F9E900 <small>15.73:1 on --cd-primary</small></span></td><td><span class="pal"><i style="background:#111113"></i>#111113 <small>5.07:1 on --cd-primary</small></span></td></tr>
+          <tr><td class="cd-mono">--cd-danger</td><td>Errors</td><td><span class="pal"><i style="background:#ff5a50"></i>#FF5A50 <small>6.51:1 on --cd-bg</small></span></td><td><span class="pal"><i style="background:#b00020"></i>#B00020 <small>5.82:1 on --cd-bg</small></span></td><td><span class="pal"><i style="background:#ff2a3d"></i>#FF2A3D <small>5.07:1 on --cd-bg</small></span></td></tr>
+          <tr><td class="cd-mono">--cd-line</td><td>Frames and dividers (not text)</td><td><span class="pal pal--low"><i style="background:#9a3b34"></i>#9A3B34 <small>2.91:1 on --cd-bg</small></span></td><td><span class="pal"><i style="background:#7a6f00"></i>#7A6F00 <small>4.07:1 on --cd-bg</small></span></td><td><span class="pal pal--low"><i style="background:#9a2533"></i>#9A2533 <small>2.41:1 on --cd-bg</small></span></td></tr>
+          <tr><td class="cd-mono">--cd-accent</td><td>Links, focus, data</td><td><span class="pal"><i style="background:#4ff3f9"></i>#4FF3F9 <small>14.79:1 on --cd-bg</small></span></td><td><span class="pal"><i style="background:#005c69"></i>#005C69 <small>6.10:1 on --cd-bg</small></span></td><td><span class="pal"><i style="background:#4ff3f9"></i>#4FF3F9 <small>13.94:1 on --cd-bg</small></span></td></tr>
+          <tr><td class="cd-mono">--cd-hazard</td><td>Warnings, NEW flags</td><td><span class="pal"><i style="background:#f9e900"></i>#F9E900 <small>15.90:1 on --cd-bg</small></span></td><td><span class="pal"><i style="background:#0a0a0a"></i>#0A0A0A <small>15.73:1 on --cd-bg</small></span></td><td><span class="pal"><i style="background:#f9e900"></i>#F9E900 <small>14.98:1 on --cd-bg</small></span></td></tr>
+          <tr><td class="cd-mono">--cd-success</td><td>Online, good</td><td><span class="pal"><i style="background:#1ded83"></i>#1DED83 <small>12.86:1 on --cd-bg</small></span></td><td><span class="pal"><i style="background:#00662f"></i>#00662F <small>5.67:1 on --cd-bg</small></span></td><td><span class="pal"><i style="background:#1ded83"></i>#1DED83 <small>12.12:1 on --cd-bg</small></span></td></tr>
+        </tbody>
+      </table></div>
+      <p class="spec-note">Text pairings are all 4.5:1 or better. <code>--cd-line</code> is decoration: in Night and Signal it sits under the 3:1 usually asked of control borders, so controls draw their edges in <code>--cd-primary</code> instead. Ratios marked in yellow fall under their target.</p>
+    </section>
+
+    <!-- ===== Type ===== -->
     <section class="section" id="type">
-      <div class="cd-section"><span class="cd-index"><b>02</b></span><h2 class="cd-section__title">Type</h2><span class="cd-section__rule"></span><span class="cd-label">Chakra Petch // Rajdhani // Share Tech Mono</span></div>
+      <div class="cd-section"><span class="cd-index"><b>03</b></span><h2 class="cd-section__title">Type</h2><span class="cd-section__rule"></span><span class="cd-label">Chakra Petch // Rajdhani // Share Tech Mono</span></div>
       <div>
         <div class="type-row"><code>h1 &#xB7; 64px</code><h1 style="margin:0">Heading one</h1></div>
         <div class="type-row"><code>h2 &#xB7; 40px</code><h2 style="margin:0">Heading two</h2></div>
@@ -229,9 +265,9 @@
       <p class="spec-note">Display text is always uppercase; the stylesheet does it for you. Rajdhani runs small, so body text is 17px.</p>
     </section>
 
-    <!-- ===== 03 Text ===== -->
+    <!-- ===== Text ===== -->
     <section class="section" id="text">
-      <div class="cd-section"><span class="cd-index"><b>03</b></span><h2 class="cd-section__title">Text &amp; code</h2><span class="cd-section__rule"></span></div>
+      <div class="cd-section"><span class="cd-index"><b>04</b></span><h2 class="cd-section__title">Text &amp; code</h2><span class="cd-section__rule"></span></div>
       <div class="grid-2">
         <div class="spec">
           <code class="cd-spec">p &#xB7; a &#xB7; strong &#xB7; em &#xB7; code &#xB7; kbd &#xB7; mark &#xB7; del &#xB7; ins &#xB7; abbr &#xB7; small</code>
@@ -261,9 +297,9 @@
       </div>
     </section>
 
-    <!-- ===== 04 Frames ===== -->
+    <!-- ===== Frames ===== -->
     <section class="section" id="frames">
-      <div class="cd-section"><span class="cd-index"><b>04</b></span><h2 class="cd-section__title">Frames</h2><span class="cd-section__rule"></span></div>
+      <div class="cd-section"><span class="cd-index"><b>05</b></span><h2 class="cd-section__title">Frames</h2><span class="cd-section__rule"></span></div>
       <p class="section__intro">The panel is the base container: a line frame with a small cut top-right and a large one bottom-left, a header tab hanging from the top line, a solid edge bar on the right and a rotated serial beside it.</p>
       <div class="grid-3">
         <div class="spec">
@@ -311,9 +347,9 @@
       </div>
     </section>
 
-    <!-- ===== 05 Decoration ===== -->
+    <!-- ===== Decoration ===== -->
     <section class="section" id="decoration">
-      <div class="cd-section"><span class="cd-index"><b>05</b></span><h2 class="cd-section__title">Decoration</h2><span class="cd-section__rule"></span></div>
+      <div class="cd-section"><span class="cd-index"><b>06</b></span><h2 class="cd-section__title">Decoration</h2><span class="cd-section__rule"></span></div>
       <p class="section__intro">Hardware detailing for edges and corners. All of it is decoration: mark it <code>aria-hidden="true"</code> and never put anything a person needs to read in it.</p>
       <div class="grid-2">
         <div class="spec">
@@ -349,16 +385,16 @@
           <code class="cd-spec">.cd-glitch &#xB7; .cd-scan &#xB7; .cd-dot</code>
           <p class="spec-note">A chromatic split for one element per view, a scanline overlay for hero areas, and a diamond status dot.</p>
           <div class="cd-scan cd-surface-2" style="padding:20px">
-            <span class="cd-glitch cd-display" style="font-size:28px;font-weight:700;color:var(--primary)">Breach</span>
+            <span class="cd-glitch cd-display" style="font-size:28px;font-weight:700;color:var(--cd-primary)">Breach</span>
             <span class="cd-row" style="gap:8px;margin-top:8px"><i class="cd-dot"></i><span class="cd-label">Online</span></span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== 06 Controls ===== -->
+    <!-- ===== Controls ===== -->
     <section class="section" id="controls">
-      <div class="cd-section"><span class="cd-index"><b>06</b></span><h2 class="cd-section__title">Buttons, tags &amp; tabs</h2><span class="cd-section__rule"></span></div>
+      <div class="cd-section"><span class="cd-index"><b>07</b></span><h2 class="cd-section__title">Controls &amp; navigation</h2><span class="cd-section__rule"></span></div>
       <div class="spec">
         <code class="cd-spec">.cd-btn-wrap &gt; .cd-btn &#xB7; --ghost &#xB7; --accent &#xB7; --sm &#xB7; :disabled</code>
         <p class="spec-note">One solid button per view. Labels are verbs, two words at most. The wrapper draws the focus ring, because the cut corners would hide an outline.</p>
@@ -393,6 +429,27 @@
           </div>
         </div>
       </div>
+      <div class="grid-2">
+        <div class="spec">
+          <code class="cd-spec">.cd-crumbs &#xB7; [aria-current="page"]</code>
+          <p class="spec-note">Where you are, from the top down. Wrap it in a <code>nav</code> labelled Breadcrumb; the last item is the current page and isn't a link.</p>
+          <nav aria-label="Breadcrumb"><ol class="cd-crumbs"><li><a href="#controls">Net</a></li><li><a href="#controls">Subnet 07</a></li><li aria-current="page">Node 0417-A</li></ol></nav>
+        </div>
+        <div class="spec">
+          <code class="cd-spec">.cd-pager &gt; li &gt; .cd-pager__link &#xB7; [aria-current] &#xB7; [aria-disabled]</code>
+          <p class="spec-note">Numbered pages, zero-padded. Mark the current page with <code>aria-current="page"</code> and an unavailable step with <code>aria-disabled="true"</code>.</p>
+          <nav aria-label="Pages"><ul class="cd-pager"><li><a class="cd-pager__link" href="#controls" aria-disabled="true">Prev</a></li><li><a class="cd-pager__link" href="#controls" aria-current="page">01</a></li><li><a class="cd-pager__link" href="#controls">02</a></li><li><a class="cd-pager__link" href="#controls">03</a></li><li><a class="cd-pager__link" href="#controls">Next</a></li></ul></nav>
+        </div>
+      </div>
+      <div class="spec">
+        <code class="cd-spec">.cd-accordion &gt; details[name] &gt; summary</code>
+        <p class="spec-note">Numbered sections that fold. Give every <code>details</code> the same <code>name</code> so only one is open at a time.</p>
+        <div class="cd-accordion">
+          <details name="faq" open><summary>Who sees my handle?</summary><p>Fixers you've taken work from, and nobody else.</p></details>
+          <details name="faq"><summary>How is payment held?</summary><p>In escrow until the job is marked done.</p></details>
+          <details name="faq"><summary>Can I go dark?</summary><p>Yes. Your board hides until you come back.</p></details>
+        </div>
+      </div>
       <div class="spec">
         <code class="cd-spec">.cd-nav &#xB7; __brand &#xB7; __links &#xB7; __link &#xB7; __status</code>
         <p class="spec-note">The current page gets <code>aria-current="page"</code>. On phones the links move to their own scrolling row.</p>
@@ -408,9 +465,9 @@
       </div>
     </section>
 
-    <!-- ===== 07 Forms ===== -->
+    <!-- ===== Forms ===== -->
     <section class="section" id="forms">
-      <div class="cd-section"><span class="cd-index"><b>07</b></span><h2 class="cd-section__title">Forms</h2><span class="cd-section__rule"></span></div>
+      <div class="cd-section"><span class="cd-index"><b>08</b></span><h2 class="cd-section__title">Forms</h2><span class="cd-section__rule"></span></div>
       <p class="section__intro">Every control is styled with no classes. A fieldset's legend becomes a header tab; checkboxes are squares and radios are diamonds.</p>
       <div class="grid-2">
         <div class="spec">
@@ -425,9 +482,10 @@
           </fieldset>
         </div>
         <div class="spec">
-          <code class="cd-spec">checkbox &#xB7; radio &#xB7; range &#xB7; color &#xB7; file &#xB7; submit</code>
+          <code class="cd-spec">checkbox &#xB7; .cd-switch &#xB7; radio &#xB7; range &#xB7; color &#xB7; file &#xB7; submit</code>
           <div class="cd-stack">
             <div><input type="checkbox" id="c1" checked><label for="c1">Encrypt uplink</label></div>
+            <div><label><input class="cd-switch" type="checkbox" role="switch" checked> Stealth mode</label></div>
             <div><input type="radio" name="approach" id="r1" checked><label for="r1">Quiet approach</label></div>
             <div><input type="radio" name="approach" id="r2"><label for="r2">Loud approach</label></div>
             <div><label for="f-range">Signal strength</label><input id="f-range" type="range" value="64"></div>
@@ -454,9 +512,9 @@
       </div>
     </section>
 
-    <!-- ===== 08 Feedback ===== -->
+    <!-- ===== Feedback ===== -->
     <section class="section" id="feedback">
-      <div class="cd-section"><span class="cd-index"><b>08</b></span><h2 class="cd-section__title">Feedback</h2><span class="cd-section__rule"></span></div>
+      <div class="cd-section"><span class="cd-index"><b>09</b></span><h2 class="cd-section__title">Feedback</h2><span class="cd-section__rule"></span></div>
       <div class="spec">
         <code class="cd-spec">.cd-alert &#xB7; --hazard &#xB7; --info &#xB7; --success &#xB7; __title &#xB7; __text</code>
         <p class="spec-note">The default alert is danger and uses <code>role="alert"</code>. Titles state the fact; the text says what to do.</p>
@@ -469,8 +527,23 @@
       </div>
       <div class="grid-2">
         <div class="spec">
+          <code class="cd-spec">.cd-toast-stack &gt; .cd-toast &#xB7; --info &#xB7; --success &#xB7; --hazard &#xB7; __title &#xB7; __text &#xB7; __close</code>
+          <p class="spec-note">Short-lived messages, stacked bottom right. Give the stack <code>role="status"</code> so new toasts are read out. Shown in place here; on a page the stack is fixed to the corner.</p>
+          <div class="cd-toast-stack js-demo-stack" role="status">
+            <div class="cd-toast cd-toast--success"><p class="cd-toast__title">Shard uploaded</p><p class="cd-toast__text">Checksum matched.</p><button class="cd-toast__close" type="button" aria-label="Dismiss">X</button></div>
+            <div class="cd-toast"><p class="cd-toast__title">Link dropped</p><p class="cd-toast__text">Retrying in 5 seconds.</p><button class="cd-toast__close" type="button" aria-label="Dismiss">X</button></div>
+          </div>
+        </div>
+        <div class="spec">
+          <code class="cd-spec">.cd-spinner</code>
+          <p class="spec-note">Four stepped segments. Label it for screen readers. With reduced motion turned on, it holds still.</p>
+          <div class="cd-row"><span class="cd-spinner" role="status" aria-label="Loading"><i></i><i></i><i></i><i></i></span><span class="cd-label">Decrypting</span></div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="spec">
           <code class="cd-spec">.cd-meter &#xB7; --accent &#xB7; --success &#xB7; .cd-meter__row</code>
-          <p class="spec-note">Twenty slanted segments; set <code>--segments</code> for another count. Give it <code>role="meter"</code> and the value.</p>
+          <p class="spec-note">Twenty slanted segments; set <code>--cd-segments</code> for another count. Give it <code>role="meter"</code> and the value.</p>
           <div>
             <div class="cd-meter__row"><span class="cd-label">Health</span><span class="cd-label cd-label--primary">70%</span></div>
             <div class="cd-meter" role="meter" aria-label="Health" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -504,9 +577,9 @@
       </div>
     </section>
 
-    <!-- ===== 09 Data ===== -->
+    <!-- ===== Data ===== -->
     <section class="section" id="data">
-      <div class="cd-section"><span class="cd-index"><b>09</b></span><h2 class="cd-section__title">Data</h2><span class="cd-section__rule"></span></div>
+      <div class="cd-section"><span class="cd-index"><b>10</b></span><h2 class="cd-section__title">Data</h2><span class="cd-section__rule"></span></div>
       <div class="spec">
         <code class="cd-spec">.cd-readout &#xB7; __value &#xB7; __unit &#xB7; __delta--up &#xB7; __delta--down</code>
         <p class="spec-note">One number per card. Delta colour follows meaning, not direction: rising heat is bad, rising money is good.</p>
@@ -538,9 +611,9 @@
       </div>
     </section>
 
-    <!-- ===== 10 Patterns ===== -->
+    <!-- ===== Patterns ===== -->
     <section class="section" id="patterns">
-      <div class="cd-section"><span class="cd-index"><b>10</b></span><h2 class="cd-section__title">Patterns</h2><span class="cd-section__rule"></span></div>
+      <div class="cd-section"><span class="cd-index"><b>11</b></span><h2 class="cd-section__title">Patterns</h2><span class="cd-section__rule"></span></div>
       <p class="section__intro">How the parts fit together on a screen: markers for zones, numbered sections, panels with tabs, a card grid, and telemetry in the corner.</p>
       <div class="spec">
         <code class="cd-spec">Screen layout</code>
@@ -569,9 +642,9 @@
       </div>
     </section>
 
-    <!-- ===== 11 Layout ===== -->
+    <!-- ===== Layout ===== -->
     <section class="section" id="layout">
-      <div class="cd-section"><span class="cd-index"><b>11</b></span><h2 class="cd-section__title">Page layout</h2><span class="cd-section__rule"></span><span class="cd-label">New in 1.2</span></div>
+      <div class="cd-section"><span class="cd-index"><b>12</b></span><h2 class="cd-section__title">Page layout</h2><span class="cd-section__rule"></span><span class="cd-label">Since 1.2</span></div>
       <p class="section__intro">The frame for a whole page: a sticky nav, a shell that draws a ruler down each edge, a hero with the heading and lede, then sections and a footer. This page is built with it.</p>
       <div class="spec">
         <code class="cd-spec">.cd-shell &#xB7; __main &#xB7; .cd-hero &#xB7; __bar &#xB7; __foot &#xB7; .cd-lede &#xB7; .cd-footer</code>
@@ -616,20 +689,83 @@
       <div class="table-wrap"><table>
         <thead><tr><th>Variable</th><th>Default</th><th>Set it on .cd-shell to</th></tr></thead>
         <tbody>
-          <tr><td class="cd-mono">--shell-max</td><td class="cd-mono">1200px</td><td>Change the content width.</td></tr>
-          <tr><td class="cd-mono">--rail-top</td><td class="cd-mono">72px</td><td>Change where the rulers stop when sticking. Use 16px with no sticky nav.</td></tr>
+          <tr><td class="cd-mono">--cd-shell-max</td><td class="cd-mono">1200px</td><td>Change the content width.</td></tr>
+          <tr><td class="cd-mono">--cd-rail-top</td><td class="cd-mono">72px</td><td>Change where the rulers stop when sticking. Use 16px with no sticky nav.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ===== Variables ===== -->
+    <section class="section" id="variables">
+      <div class="cd-section"><span class="cd-index"><b>13</b></span><h2 class="cd-section__title">Variables</h2><span class="cd-section__rule"></span></div>
+      <p class="section__intro">Every variable starts <code>--cd-</code>, so it can't collide with other CSS on the page. Colours are set on the <code>.cd</code> root and on anything with a <code>data-theme</code>; sizes, timing and fonts are on <code>:root</code>. Override a value by setting the <code>--cd-</code> name on the element or a parent.</p>
+<pre data-label="Override"><code>.my-panel { --cd-primary: #4ff3f9; }       /* one panel in cyan */
+.cd-shell { --cd-shell-max: 960px; }       /* a narrower page */</code></pre>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Name</th><th>Deprecated name (until v2)</th></tr></thead>
+        <tbody>
+          <tr><td class="cd-mono">--cd-bg</td><td class="cd-mono">--bg</td></tr>
+          <tr><td class="cd-mono">--cd-surface-100</td><td class="cd-mono">--surface-100</td></tr>
+          <tr><td class="cd-mono">--cd-surface-200</td><td class="cd-mono">--surface-200</td></tr>
+          <tr><td class="cd-mono">--cd-surface-300</td><td class="cd-mono">--surface-300</td></tr>
+          <tr><td class="cd-mono">--cd-ink</td><td class="cd-mono">--ink</td></tr>
+          <tr><td class="cd-mono">--cd-ink-muted</td><td class="cd-mono">--ink-muted</td></tr>
+          <tr><td class="cd-mono">--cd-primary</td><td class="cd-mono">--primary</td></tr>
+          <tr><td class="cd-mono">--cd-primary-wash</td><td class="cd-mono">--primary-wash</td></tr>
+          <tr><td class="cd-mono">--cd-on-primary</td><td class="cd-mono">--on-primary</td></tr>
+          <tr><td class="cd-mono">--cd-danger</td><td class="cd-mono">--danger</td></tr>
+          <tr><td class="cd-mono">--cd-line</td><td class="cd-mono">--line</td></tr>
+          <tr><td class="cd-mono">--cd-accent</td><td class="cd-mono">--accent</td></tr>
+          <tr><td class="cd-mono">--cd-hazard</td><td class="cd-mono">--hazard</td></tr>
+          <tr><td class="cd-mono">--cd-success</td><td class="cd-mono">--success</td></tr>
+          <tr><td class="cd-mono">--cd-focus</td><td class="cd-mono">--focus</td></tr>
+          <tr><td class="cd-mono">--cd-glow-primary</td><td class="cd-mono">--glow-primary</td></tr>
+          <tr><td class="cd-mono">--cd-glow-accent</td><td class="cd-mono">--glow-accent</td></tr>
+          <tr><td class="cd-mono">--cd-space-1 ... space-12</td><td class="cd-mono">--space-1 ... space-12</td></tr>
+          <tr><td class="cd-mono">--cd-chamfer-sm, -md, -lg</td><td class="cd-mono">--chamfer-sm, -md, -lg</td></tr>
+          <tr><td class="cd-mono">--cd-edge-bar, bracket, tab-height</td><td class="cd-mono">--edge-bar, bracket, tab-height</td></tr>
+          <tr><td class="cd-mono">--cd-tick-minor, tick-major</td><td class="cd-mono">--tick-minor, tick-major</td></tr>
+          <tr><td class="cd-mono">--cd-dur-snap, dur-boot</td><td class="cd-mono">--dur-snap, dur-boot</td></tr>
+          <tr><td class="cd-mono">--cd-font-display, -body, -mono</td><td class="cd-mono">--font-display, -body, -mono</td></tr>
+        </tbody>
+      </table></div>
+      <p class="spec-note">The deprecated names still read the right value, so <code>var(--primary)</code> in your own CSS keeps working. Setting them no longer restyles cyber-deck's components: set the <code>--cd-</code> name instead.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Component setting</th><th>On</th><th>Does</th></tr></thead>
+        <tbody>
+          <tr><td class="cd-mono">--cd-cut</td><td>.cd-cut, .cd-btn, .cd-tag, .cd-pager__link</td><td>Size of the cut corner. <code>--cut</code> still works on <code>.cd-cut</code>.</td></tr>
+          <tr><td class="cd-mono">--cd-segments</td><td>.cd-meter</td><td>Number of segments (default 20). <code>--segments</code> still works.</td></tr>
+          <tr><td class="cd-mono">--cd-tone</td><td>.cd-alert, .cd-toast</td><td>The stripe and title colour.</td></tr>
+          <tr><td class="cd-mono">--cd-shell-max &#xB7; --cd-rail-top</td><td>.cd-shell</td><td>Content width and where the rulers stick.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ===== Print and accessibility ===== -->
+    <section class="section" id="access">
+      <div class="cd-section"><span class="cd-index"><b>14</b></span><h2 class="cd-section__title">Print &amp; accessibility</h2><span class="cd-section__rule"></span></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Situation</th><th>What cyber-deck does</th></tr></thead>
+        <tbody>
+          <tr><td>Printing</td><td>Black on white whatever the theme. Glows, scanlines, animation, rulers, toasts and buttons are dropped, the nav stops sticking, headings stay with the text after them, panels and table rows don't split across pages, and external links print their address.</td></tr>
+          <tr><td>High contrast (forced colours)</td><td>Panels, cards, buttons, tabs, fields and toasts get real borders in the system colours. Selected tabs, the current page and lit meter segments use the system highlight.</td></tr>
+          <tr><td>Reduced motion</td><td>No transitions or animation. The boot flicker is skipped and the spinner holds still, fully lit.</td></tr>
+          <tr><td>Larger text</td><td>Every font size is in <code>rem</code>, so text grows with the browser's font-size setting.</td></tr>
+          <tr><td>Keyboard</td><td>One cyan focus ring everywhere. Clipped controls (buttons, tabs, pager) draw it on a wrapper or inside the edge, so the cut corners can't hide it.</td></tr>
+          <tr><td>Screen readers</td><td>States come from ARIA attributes (<code>aria-current</code>, <code>aria-selected</code>, <code>aria-pressed</code>), so what's seen and what's announced agree. Decoration should carry <code>aria-hidden="true"</code>.</td></tr>
+          <tr><td>Narrow screens</td><td>Two breakpoints: 760px (nav links move to their own row, rulers drop out) and 640px (headings and padding shrink).</td></tr>
         </tbody>
       </table></div>
     </section>
 
     <!-- ===== Versions ===== -->
     <section class="section" id="versions">
-      <div class="cd-section"><span class="cd-index"><b>12</b></span><h2 class="cd-section__title">Versions</h2><span class="cd-section__rule"></span></div>
+      <div class="cd-section"><span class="cd-index"><b>15</b></span><h2 class="cd-section__title">Versions</h2><span class="cd-section__rule"></span></div>
       <p class="section__intro">Each major version lives in its own folder. Fixes and new elements go into the current folder in place, so every site linking to it updates within minutes. Anything that would break existing markup ships as a new folder instead.</p>
       <div class="table-wrap"><table>
         <thead><tr><th>Folder</th><th>Latest</th><th>Status</th><th>Stylesheet</th><th>Release notes</th></tr></thead>
         <tbody>
-          <tr><td class="cd-mono">/cyber-deck/v1/</td><td class="cd-mono">1.2 &#xB7; 30 Nov 2026</td><td><span class="cd-tag cd-tag--success">Current</span></td><td class="cd-mono"><a href="v1/cyber-deck.css">cyber-deck/v1/cyber-deck.css</a></td><td><a href="v1/">v1 release notes</a></td></tr>
+          <tr><td class="cd-mono">/cyber-deck/v1/</td><td class="cd-mono">1.3 &#xB7; 30 Nov 2026</td><td><span class="cd-tag cd-tag--success">Current</span></td><td class="cd-mono"><a href="v1/cyber-deck.css">cyber-deck/v1/cyber-deck.css</a></td><td><a href="v1/">v1 release notes</a></td></tr>
         </tbody>
       </table></div>
     </section>
@@ -641,7 +777,7 @@
     <footer class="cd-footer">
       <div class="cd-data" aria-hidden="true"><span>NODE 0417-A<br>SUBNET 07</span><span class="cd-binary">0101
 1011</span></div>
-      <span class="cd-label"><a href="../">style.rogues.nexus</a> &#xB7; cyber-deck.css v1.2 &#xB7; MIT licence</span>
+      <span class="cd-label"><a href="../">style.rogues.nexus</a> &#xB7; cyber-deck.css v1.3 &#xB7; MIT licence</span>
     </footer>
   </main>
 
@@ -693,7 +829,7 @@
     var warn = document.createElement('div');
     warn.setAttribute('role', 'alert');
     warn.className = 'cut-warning';
-    warn.textContent = getComputedStyle(root).getPropertyValue('--bg').trim()
+    warn.textContent = getComputedStyle(root).getPropertyValue('--cd-bg').trim()
       ? 'cyber-deck.css only partly loaded: the file looks cut short. Download it again.'
       : 'cyber-deck.css did not load. Check the link in the page head.';
     document.body.insertBefore(warn, document.body.firstChild);
@@ -703,7 +839,7 @@
   var TOKENS = ['bg', 'surface-100', 'surface-200', 'surface-300', 'ink', 'ink-muted', 'primary', 'primary-wash', 'on-primary', 'danger', 'line', 'accent', 'hazard', 'success'];
   var grid = document.getElementById('token-grid');
   grid.innerHTML = TOKENS.map(function (t) {
-    return '<div class="token"><div class="token__chip" style="background:var(--' + t + ')"></div><code>--' + t + '</code><span class="token__val" data-token="--' + t + '"></span></div>';
+    return '<div class="token"><div class="token__chip" style="background:var(--cd-' + t + ')"></div><code>--cd-' + t + '</code><span class="token__val" data-token="--cd-' + t + '"></span></div>';
   }).join('');
   function refresh() {
     var cs = getComputedStyle(root);
