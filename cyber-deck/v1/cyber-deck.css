@@ -1,5 +1,5 @@
 /*!
- * cyber-deck v1.4
+ * cyber-deck v1.5
  * A neo-militarist cyberpunk interface style with a touch of kitsch:
  * red line-frames on warm black, asymmetric cut corners, hanging header tabs,
  * edge bars, rulers, serials and a cyan scanner accent.
@@ -16,6 +16,8 @@
  * aliases until v2). Fonts are self-hosted from ../fonts/.
  * Components use the cd- prefix. Decoration (serials, rulers, data blocks)
  * is visual only: mark it aria-hidden="true".
+ * Optional script: cyber-deck.js (theme switcher, status, busy, confirm
+ * dialog, toasts) sits beside this file.
  */
 
 /* Fonts: self-hosted beside this file (OFL licences in ../fonts/). Nothing
@@ -183,6 +185,9 @@
 }
 [data-theme="hazard"] .cd, .cd[data-theme="hazard"], [data-theme="hazard"].cd { color-scheme: light; }
 .cd *, .cd *::before, .cd *::after { box-sizing: border-box; }
+/* The hidden attribute always wins, even on elements a component lays out
+   as flex or grid (.cd-row, .cd-stack, .cd-grid and so on). */
+:where(.cd) [hidden] { display: none !important; }
 :where(.cd) ::selection { background: var(--cd-accent); color: var(--cd-bg); }
 
 /* Scrollbars: thin, square, red on hover */
@@ -1222,6 +1227,15 @@
 .cd-nav__link:focus-visible { outline: 2px solid var(--cd-focus); outline-offset: 2px; }
 .cd-nav__status { margin-left: auto; display: flex; align-items: center; gap: var(--cd-space-2); }
 .cd-dot { width: 8px; height: 8px; background: var(--cd-success); transform: rotate(45deg); }
+.cd-dot--busy { background: var(--cd-accent); animation: cd-dot-blink 0.8s steps(2) infinite; }
+.cd-dot--error { background: var(--cd-danger); }
+.cd-dot--idle { background: var(--cd-ink-muted); }
+@keyframes cd-dot-blink { 50% { opacity: 0.2; } }
+/* Nav tool: a visible label and a small control (such as the theme select)
+   in the nav bar. Sits wherever you put it; .cd-nav__status stays far right. */
+.cd-nav__tool { display: inline-flex; align-items: center; gap: var(--cd-space-2); flex: none; }
+.cd-nav__tool label { margin: 0; }
+.cd-nav__tool select { width: auto; min-height: 32px; padding-block: 0; margin: 0; }
 @media (max-width: 760px) {
   .cd-nav { height: auto; flex-wrap: wrap; gap: 0 var(--cd-space-4); padding: var(--cd-space-2) var(--cd-space-4) 0; }
   .cd-nav__links { order: 3; width: 100%; height: 40px; gap: var(--cd-space-4); overflow-x: auto; scrollbar-width: none; }

@@ -38,9 +38,21 @@
 <pre data-label="Link it"><code>&lt;link rel="stylesheet" href="https://style.rogues.nexus/cyber-deck/v1/cyber-deck.css"&gt;</code></pre>
   </header>
 
+  <section class="release" id="v1.5">
+    <div class="cd-section"><span class="cd-index"><b>1.5</b></span><h2 class="cd-section__title">Script helpers</h2><span class="cd-section__rule"></span></div>
+    <div class="release__meta"><span class="cd-label">30 Nov 2026</span><span class="cd-tag cd-tag--success">Current</span></div>
+    <div>
+      <div class="entry"><span class="cd-tag cd-tag--new">New</span><p><code>cyber-deck.js</code>, an optional script beside the stylesheet: a theme switcher that saves the choice (<code>select[data-cd-theme]</code>), <code>cd.status()</code>, <code>cd.busy()</code>, <code>cd.confirm()</code> and <code>cd.toast()</code>. The stylesheet still works without it.</p></div>
+      <div class="entry"><span class="cd-tag cd-tag--new">New</span><p><code>.cd-dot--busy</code> (blinking accent), <code>.cd-dot--error</code> and <code>.cd-dot--idle</code> for the status light.</p></div>
+      <div class="entry"><span class="cd-tag cd-tag--new">New</span><p><code>.cd-nav__tool</code>: a visible label and a small control, such as a theme select, in the nav bar.</p></div>
+      <div class="entry"><span class="cd-tag cd-tag--new">New</span><p>Docs: Script section, with live examples. The docs' theme buttons now remember your choice.</p></div>
+      <div class="entry"><span class="cd-tag cd-tag--success">Fixed</span><p>The <code>hidden</code> attribute now hides elements that a component lays out as flex or grid, such as <code>.cd-row</code> and <code>.cd-stack</code>. Before, <code>&lt;span class="cd-row" hidden&gt;</code> stayed visible.</p></div>
+    </div>
+  </section>
+
   <section class="release" id="v1.4">
     <div class="cd-section"><span class="cd-index"><b>1.4</b></span><h2 class="cd-section__title">Full-width text</h2><span class="cd-section__rule"></span></div>
-    <div class="release__meta"><span class="cd-label">30 Nov 2026</span><span class="cd-tag cd-tag--success">Current</span></div>
+    <div class="release__meta"><span class="cd-label">30 Nov 2026</span></div>
     <div>
       <div class="entry"><span class="cd-tag cd-tag--new">New</span><p><code>--cd-measure</code>: set it on any parent (for example <code>72ch</code>) to cap the line length of paragraphs and the lede.</p></div>
       <div class="entry"><span class="cd-tag cd-tag--accent">Changed</span><p>Paragraphs and <code>.cd-lede</code> fill their container instead of stopping at 72 and 64 characters, which in Rajdhani was about half a page. Set the new <code>--cd-measure</code> (for example <code>72ch</code>) on a parent to cap line length where you want it.</p></div>
@@ -102,7 +114,7 @@
 
   <footer class="notes-foot">
     <span class="cd-label"><a href="../">Back to docs</a></span>
-    <span class="cd-label">cyber-deck.css v1.4 &#xB7; MIT licence</span>
+    <span class="cd-label">cyber-deck v1.5 &#xB7; MIT licence</span>
   </footer>
 </main>
 
