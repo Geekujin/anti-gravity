@@ -38,9 +38,21 @@
 <pre data-label="Link it"><code>&lt;link rel="stylesheet" href="https://style.rogues.nexus/cyber-deck/v1/cyber-deck.css"&gt;</code></pre>
   </header>
 
+  <section class="release" id="v1.2">
+    <div class="cd-section"><span class="cd-index"><b>1.2</b></span><h2 class="cd-section__title">Page layout</h2><span class="cd-section__rule"></span></div>
+    <div class="release__meta"><span class="cd-label">30 Nov 2026</span><span class="cd-tag cd-tag--success">Current</span></div>
+    <div>
+      <div class="entry"><span class="cd-tag cd-tag--new">New</span><p><code>.cd-shell</code>: a page shell that draws a ruler down each edge from its own <code>::before</code> and <code>::after</code>. The rulers stick under the nav and hide below 760px. <code>.cd-shell--plain</code> drops them.</p></div>
+      <div class="entry"><span class="cd-tag cd-tag--new">New</span><p><code>.cd-shell__main</code>, <code>.cd-hero</code> (with <code>__bar</code> and <code>__foot</code>), <code>.cd-lede</code> and <code>.cd-footer</code>, so a page needs no layout CSS of its own.</p></div>
+      <div class="entry"><span class="cd-tag cd-tag--new">New</span><p><code>.cd-nav--sticky</code> pins the nav bar to the top of the window.</p></div>
+      <div class="entry"><span class="cd-tag cd-tag--new">New</span><p><code>--shell-max</code> and <code>--rail-top</code> variables on <code>.cd-shell</code> for content width and ruler offset.</p></div>
+      <div class="entry"><span class="cd-tag cd-tag--accent">Changed</span><p>The docs page is now built with the new layout classes, and has a Page layout section.</p></div>
+    </div>
+  </section>
+
   <section class="release" id="v1.1">
     <div class="cd-section"><span class="cd-index"><b>1.1</b></span><h2 class="cd-section__title">Signal theme</h2><span class="cd-section__rule"></span></div>
-    <div class="release__meta"><span class="cd-label">29 Nov 2026</span><span class="cd-tag cd-tag--success">Current</span></div>
+    <div class="release__meta"><span class="cd-label">29 Nov 2026</span></div>
     <div>
       <div class="entry"><span class="cd-tag cd-tag--new">New</span><p><code>data-theme="signal"</code>: Signal red (<code>#FF2A3D</code>, the same red as Anti-Gravity's default) on a neutral void black. Components look as they do in Night.</p></div>
       <div class="entry"><span class="cd-tag cd-tag--accent">Changed</span><p>The docs moved to <a href="../">/cyber-deck/</a>, and this address now holds the release notes.</p></div>
@@ -63,7 +75,7 @@
 
   <footer class="notes-foot">
     <span class="cd-label"><a href="../">Back to docs</a></span>
-    <span class="cd-label">cyber-deck.css v1.1 &#xB7; MIT licence</span>
+    <span class="cd-label">cyber-deck.css v1.2 &#xB7; MIT licence</span>
   </footer>
 </main>
 

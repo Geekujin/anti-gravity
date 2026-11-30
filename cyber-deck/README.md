@@ -13,6 +13,7 @@ A neo-militarist interface style with a touch of kitsch: red line-frames on warm
 - **Themes:** `night` (default): red on warm black. `hazard`: black on warning yellow, with deep red kept for errors and danger states only. `signal`: Anti-Gravity's Signal red (`#FF2A3D`) on a neutral void black. `data-theme` works on any element, so one panel can run a different theme.
 - **Plain HTML:** inside a `.cd` root, headings, text, lists, quotes, code, tables, every form control, progress and meter, details and dialog are styled with no classes. Element styles use `:where()`, so any class you add wins.
 - **Components** (`cd-` prefix): panel (header tab, edge bar, serial, foot), section header and index badge, card with selection brackets, button, tag, field, meter, alert, tabs, readout, nav bar, ruler, marker, data block, barcode.
+- **Page layout:** `cd-shell` draws a ruler down each edge of the page with no extra markup; `cd-shell__main`, `cd-hero` (`__bar`, `__foot`), `cd-lede`, `cd-footer` and `cd-nav--sticky` cover the rest, so pages need no layout CSS of their own.
 - **Utilities:** `cd-container`, `cd-stack`, `cd-row`, `cd-grid`, `cd-text-*`, `cd-surface-*`, `cd-sr-only`, `cd-boot`.
 - **Decoration** (serials, rulers, data blocks, barcodes) is visual only: mark it `aria-hidden="true"`.
 

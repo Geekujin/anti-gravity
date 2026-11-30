@@ -1,5 +1,5 @@
 /*!
- * cyber-deck v1.1
+ * cyber-deck v1.2
  * A neo-militarist cyberpunk interface style with a touch of kitsch:
  * red line-frames on warm black, asymmetric cut corners, hanging header tabs,
  * edge bars, rulers, serials and a cyan scanner accent.
@@ -9,6 +9,8 @@
  *   <html class="cd" data-theme="night">   (or "hazard", "signal")
  *
  * Sections: 1 Tokens | 2 Base elements | 3 Components | 4 Utilities
+ * Page layout: .cd-shell (rulers on both edges), .cd-shell__main, .cd-hero,
+ * .cd-lede, .cd-footer and .cd-nav--sticky.
  * Components use the cd- prefix. Decoration (serials, rulers, data blocks)
  * is visual only: mark it aria-hidden="true".
  */
@@ -838,7 +840,7 @@
 }
 
 /* ---------- Ruler: tick marks for page and frame edges ---------- */
-.cd-ruler {
+.cd-ruler, .cd-shell::before, .cd-shell::after {
   position: relative;
   width: 12px;
   min-height: 80px;
@@ -847,7 +849,7 @@
     repeating-linear-gradient(to bottom, var(--primary) 0 1px, transparent 1px var(--tick-major)) 1px 0 / 10px 100% no-repeat;
   border-left: 1px solid var(--line);
 }
-.cd-ruler--right { border-left: 0; border-right: 1px solid var(--line); background-position: right 1px top 0, right 1px top 0; }
+.cd-ruler--right, .cd-shell::after { border-left: 0; border-right: 1px solid var(--line); background-position: right 1px top 0, right 1px top 0; }
 .cd-ruler--h {
   width: auto;
   min-height: 0;
@@ -1164,6 +1166,85 @@
   .cd-nav { height: auto; flex-wrap: wrap; gap: 0 var(--space-4); padding: var(--space-2) var(--space-4) 0; }
   .cd-nav__links { order: 3; width: 100%; height: 40px; gap: var(--space-4); overflow-x: auto; scrollbar-width: none; }
   .cd-nav__status .cd-label { display: none; }
+}
+
+/* ---------- Page layout: shell, hero, lede, footer ----------
+   <nav class="cd-nav cd-nav--sticky"> then <div class="cd-shell"><main class="cd-shell__main">.
+   The shell draws a ruler down each edge of the page from its own ::before and
+   ::after, so no extra markup is needed. The rulers stick under the nav as the
+   page scrolls and drop out below 760px. Tune per page with --shell-max
+   (content width) and --rail-top (where the rulers stop when sticking). */
+.cd-nav--sticky { position: sticky; top: 0; z-index: 20; }
+.cd-shell {
+  --shell-max: 1200px;
+  --rail-top: 72px;
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) 12px;
+  gap: var(--space-6);
+  padding: 0 var(--space-4);
+}
+.cd-shell::before, .cd-shell::after {
+  content: "";
+  position: sticky;
+  top: var(--rail-top);
+  align-self: start;
+  height: calc(100vh - var(--rail-top) - var(--space-4));
+  margin-top: var(--space-4);
+}
+.cd-shell--plain { grid-template-columns: minmax(0, 1fr); }
+.cd-shell--plain::before, .cd-shell--plain::after { display: none; }
+@media (max-width: 760px) {
+  .cd-shell { grid-template-columns: minmax(0, 1fr); }
+  .cd-shell::before, .cd-shell::after { display: none; }
+}
+.cd-shell__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 72px;
+  width: min(var(--shell-max), 100%);
+  margin-inline: auto;
+  padding: 40px 0 96px;
+}
+
+/* Hero: the opening block of a page. Use alone with a surface, or on a .cd-panel. */
+.cd-hero { padding-top: 40px; padding-bottom: 36px; padding-left: var(--space-8); }
+.cd-hero:not(.cd-panel) { padding-right: var(--space-8); }
+.cd-hero h1 { margin: 0 0 18px; }
+.cd-hero__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+  margin-bottom: 28px;
+}
+.cd-hero__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: var(--space-8);
+}
+@media (max-width: 640px) {
+  .cd-hero { padding-top: 28px; padding-bottom: 28px; padding-left: 18px; }
+  .cd-hero:not(.cd-panel) { padding-right: 18px; }
+}
+
+/* Lede: the larger intro paragraph under a page heading. */
+.cd-lede { font-size: 20px; line-height: 28px; max-width: 64ch; color: var(--ink); }
+.cd-hero .cd-lede:last-child { margin-bottom: 0; }
+
+/* Footer: page foot with a line above, telemetry left, small print right. */
+.cd-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--line);
 }
 
 /* ==========================================================================
