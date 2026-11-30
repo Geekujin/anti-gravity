@@ -1174,6 +1174,8 @@
    ::after, so no extra markup is needed. The rulers stick under the nav as the
    page scrolls and drop out below 760px. Tune per page with --shell-max
    (content width) and --rail-top (where the rulers stop when sticking). */
+/* Edge-to-edge page: no browser margin round the body. */
+:where(.cd) body, :where(body.cd) { margin: 0; }
 .cd-nav--sticky { position: sticky; top: 0; z-index: 20; }
 .cd-shell {
   --shell-max: 1200px;
