@@ -20,15 +20,15 @@
   .theme-btn[aria-pressed="true"], .theme-btn[aria-pressed="true"]:hover { background: var(--cd-primary); border-color: var(--cd-primary); color: var(--cd-on-primary); }
   .section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .section__intro { margin: 0; }
-  .spec { display: grid; gap: 14px; min-width: 0; align-content: start; }
+  .spec { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; align-content: start; }
   .spec > code.cd-spec { font-family: var(--cd-font-mono); font-size: 13px; color: var(--cd-primary); background: none; padding: 0; }
   .spec-note { margin: 0; color: var(--cd-ink-muted); font-size: 15px; line-height: 21px; }
-  .snippet { border-top: 1px solid var(--cd-line); padding-top: 6px; margin: 0; }
+  .snippet { min-width: 0; border-top: 1px solid var(--cd-line); padding-top: 6px; margin: 0; }
   .snippet > summary { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0; font-family: var(--cd-font-mono); font-size: 12px; font-weight: 400; letter-spacing: 0.14em; color: var(--cd-ink-muted); }
   .snippet > summary::before { content: "+"; width: auto; height: auto; border: 0; transform: none; color: var(--cd-primary); }
   .snippet[open] > summary::before { content: "-"; transform: none; }
   .snippet > :not(summary) { padding-left: 0; }
-  .snippet pre { margin: 6px 0 0; max-height: 380px; font-size: 13px; line-height: 19px; }
+  .snippet pre { margin: 6px 0 0; max-height: 380px; font-size: 13px; line-height: 19px; white-space: pre-wrap; overflow-wrap: anywhere; }
   .snippet__copy { margin-left: auto; min-height: 30px; padding: 0 10px; border: 1px solid var(--cd-line); background: transparent; color: var(--cd-ink-muted); font: 11px var(--cd-font-mono); letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
   .snippet__copy:hover { color: var(--cd-ink); border-color: var(--cd-ink-muted); }
   .steps { display: grid; gap: 32px; }
